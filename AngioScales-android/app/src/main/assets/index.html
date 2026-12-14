@@ -1,0 +1,1159 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1f4f">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Шкалы и классификации для эндоваскулярного хирурга">
+<link rel="icon" href="data:,">
+<title>АнгиоШкалы</title>
+<script>try{var t=JSON.parse(localStorage.getItem("angio-tools-1/theme"));if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<style>
+:root{
+ --bg:#f3f5f9;--surface:#fff;--surface-2:#eef2f8;--ink:#0d1b3d;--muted:#55627c;--line:#dbe1ec;--line-strong:#b4bfd3;
+ --bar:#0b1f4f;--bar-ink:#fff;--bar-muted:#b9c6e8;
+ --accent:#d4213d;--accent-hover:#b51a33;--kicker:#c81e38;--link:#1f4fb4;
+ --sel:#e6edfc;--sel-line:#2c56b8;--sel-ink:#0b1f4f;
+ --focus:#0a84d6;--danger:#b3261e;--star:#d39b00;
+ --shadow:0 1px 2px rgba(13,27,61,.05),0 6px 18px rgba(13,27,61,.06);
+ --figure:#f2f7f8;--dock-shadow:0 -8px 24px rgba(13,27,61,.12);
+ --safe-b:env(safe-area-inset-bottom,0px);
+ color-scheme:light;
+}
+:root[data-theme=dark]{
+ --bg:#070e22;--surface:#0f1a36;--surface-2:#16244a;--ink:#e9eef9;--muted:#9eabc7;--line:#21325e;--line-strong:#354a80;
+ --bar:#050b1c;--bar-ink:#fff;--bar-muted:#8fa0c8;
+ --accent:#d4213d;--accent-hover:#e8344f;--kicker:#ff6b7d;--link:#8ab6ff;
+ --sel:#1a2c5c;--sel-line:#6f95ff;--sel-ink:#fff;
+ --focus:#4cb8ff;--danger:#ff8a80;--star:#ffc83d;
+ --shadow:none;--figure:#e9eff3;--dock-shadow:0 -8px 24px rgba(0,0,0,.45);
+ color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+ --bg:#070e22;--surface:#0f1a36;--surface-2:#16244a;--ink:#e9eef9;--muted:#9eabc7;--line:#21325e;--line-strong:#354a80;
+ --bar:#050b1c;--bar-ink:#fff;--bar-muted:#8fa0c8;
+ --accent:#d4213d;--accent-hover:#e8344f;--kicker:#ff6b7d;--link:#8ab6ff;
+ --sel:#1a2c5c;--sel-line:#6f95ff;--sel-ink:#fff;
+ --focus:#4cb8ff;--danger:#ff8a80;--star:#ffc83d;
+ --shadow:none;--figure:#e9eff3;--dock-shadow:0 -8px 24px rgba(0,0,0,.45);
+ color-scheme:dark;
+}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:16px;line-height:1.45;-webkit-tap-highlight-color:transparent}
+a{color:var(--link)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+h1,h2,h3,p{margin:0}
+svg{flex:none}
+.skip{position:absolute;left:-1000px}.skip:focus{left:12px;top:8px;z-index:60;background:var(--surface);padding:8px 12px;border-radius:8px}
+.hidden,[hidden]{display:none!important}
+
+/* Шапка */
+.appbar{background:var(--bar);color:var(--bar-ink);position:sticky;top:0;z-index:40}
+.top,main,footer{max-width:1200px;margin:auto;padding-left:32px;padding-right:32px}
+.top{height:64px;display:flex;align-items:center;gap:24px}
+.brand{display:flex;align-items:center;gap:11px;color:var(--bar-ink);text-decoration:none;font-weight:800;font-size:20px;letter-spacing:-.02em;margin-right:auto}
+.brand svg{width:34px;height:34px}
+.topnav{display:flex;gap:4px;align-self:stretch}
+.topnav a{display:flex;align-items:center;padding:0 14px;color:var(--bar-muted);text-decoration:none;font-size:13px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;border-bottom:3px solid transparent;border-top:3px solid transparent}
+.topnav a:hover{color:var(--bar-ink)}
+.topnav a[aria-current=page]{color:var(--bar-ink);border-bottom-color:var(--accent)}
+.iconbtn{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:transparent;color:var(--bar-ink)}
+.iconbtn:hover{background:rgba(255,255,255,.1)}
+
+/* Общие элементы */
+main{padding-top:8px;padding-bottom:48px;min-height:70vh}
+.hero{padding:34px 0 6px}
+.kicker{font-size:12.5px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--kicker);margin-bottom:8px}
+.kicker.small{font-size:11.5px;color:var(--muted);margin-bottom:8px}
+h1{font-size:clamp(30px,4.2vw,48px);line-height:1.05;font-weight:800;letter-spacing:-.025em}
+.lead{color:var(--muted);font-size:17px;max-width:760px;margin-top:10px;line-height:1.5}
+.primary,.subtle{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:11px 18px;border-radius:8px;font-size:13.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;text-decoration:none;line-height:1.2}
+.primary{background:var(--accent);color:#fff;border:0}
+.primary:hover{background:var(--accent-hover)}
+.subtle{background:transparent;color:var(--ink);border:1.5px solid var(--line-strong)}
+.subtle:hover{border-color:var(--ink)}
+.chip{flex:none;border:1.5px solid var(--line-strong);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 15px;min-height:40px;font-size:14px;font-weight:650;white-space:nowrap}
+.chip:hover{border-color:var(--ink)}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.scroller{scrollbar-width:none}.scroller::-webkit-scrollbar{display:none}
+
+/* Каталог */
+.searchbar{margin:22px 0 24px}
+.search-wrap{display:flex;align-items:center;gap:10px;max-width:760px;height:54px;padding:0 16px;background:var(--surface);border:1.5px solid var(--line-strong);border-radius:12px;color:var(--muted)}
+.search-wrap:focus-within{border-color:var(--sel-line);box-shadow:0 0 0 3px var(--sel)}
+.search-wrap input{flex:1;min-width:0;height:100%;border:0;background:transparent;font-size:16px;color:var(--ink);outline:none}
+.search-wrap input::placeholder{color:var(--muted);opacity:.85}
+.layout{display:grid;grid-template-columns:236px minmax(0,1fr);gap:32px;align-items:start}
+.sidebox{position:sticky;top:84px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px;box-shadow:var(--shadow)}
+.sidebox h2{font-size:11.5px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin:6px 10px 8px}
+.filter{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;min-height:40px;padding:8px 12px;border:0;border-radius:8px;background:transparent;text-align:left;font-size:14.5px;color:var(--ink)}
+.filter:hover{background:var(--surface-2)}
+.filter.on{background:var(--sel);color:var(--sel-ink);font-weight:750;box-shadow:inset 3px 0 0 var(--accent)}
+.filter small{color:var(--muted);font-variant-numeric:tabular-nums;font-size:12.5px}
+.grouprow{display:none}
+.routes-wrap{margin-bottom:26px}
+.routes{display:flex;flex-wrap:wrap;gap:8px}
+.collection{margin-bottom:30px}
+.collection h2{display:flex;align-items:baseline;gap:10px;font-size:21px;font-weight:800;letter-spacing:-.01em;margin-bottom:12px}
+.count{font-size:13px;font-weight:700;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.card{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 48px;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--line);border-radius:12px;box-shadow:var(--shadow);transition:border-color .15s}
+.card:hover{border-top-color:var(--accent)}
+.card a{display:flex;flex-direction:column;gap:4px;padding:15px 0 16px 18px;color:var(--ink);text-decoration:none;min-width:0}
+.card a:focus-visible{outline-offset:-3px;border-radius:10px}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:var(--kicker)}
+.card strong{font-size:18px;font-weight:750;line-height:1.22;letter-spacing:-.01em;overflow-wrap:anywhere}
+.card small{font-size:13.5px;color:var(--muted);line-height:1.4}
+.badges{display:flex;gap:6px;margin-top:6px}
+.badge,.scheme-badge{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:2px 7px;border-radius:4px;background:var(--surface-2);color:var(--muted);border:1px solid var(--line)}
+.star{background:none;border:0;color:var(--muted);font-size:23px;line-height:1;width:48px;min-height:48px;padding:0}
+.star[aria-pressed=true]{color:var(--star)}
+.empty{padding:24px;background:var(--surface);border:1.5px dashed var(--line-strong);border-radius:12px;color:var(--muted)}
+
+/* Страница шкалы */
+.back{display:inline-flex;align-items:center;gap:4px;margin:20px 0 14px;font-size:14px;font-weight:700;color:var(--link);text-decoration:none}
+.titleline{display:flex;align-items:center;gap:6px}
+.titleline h1{font-size:clamp(28px,3.6vw,42px);overflow-wrap:anywhere}
+.detail{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,.8fr);gap:20px;margin-top:22px;align-items:start}
+.sheet,.outbox,.info,.about-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:var(--shadow)}
+.sheet>h2,.outbox>h2,.info>h2{font-size:12px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.row{padding:15px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row label,.row legend{display:block;font-size:15.5px;font-weight:650;line-height:1.4;margin-bottom:9px}
+.row fieldset{margin:0;border:0;padding:0;min-inline-size:0}
+.row legend{padding:0}
+.row input[type=text],select,textarea{width:100%;min-height:48px;padding:10px 13px;border:1.5px solid var(--line-strong);border-radius:10px;background:var(--surface);color:var(--ink);font-size:16px}
+select{text-overflow:ellipsis}
+.row input[type=text]:focus,select:focus,textarea:focus{border-color:var(--sel-line);box-shadow:0 0 0 3px var(--sel);outline:none}
+.entry{display:flex;align-items:center;gap:10px}
+.entry input{max-width:220px}
+.entry span{color:var(--muted);font-size:14px;white-space:nowrap}
+.picks{display:flex;flex-wrap:wrap;gap:8px}
+.picks label{margin:0;font-weight:600;font-size:15px}
+.picks input{position:absolute;opacity:0;width:1px;height:1px}
+.picks span{display:inline-flex;align-items:center;justify-content:center;min-height:46px;min-width:88px;padding:9px 18px;border:1.5px solid var(--line-strong);border-radius:10px;background:var(--surface);cursor:pointer;text-align:center}
+.picks input:checked+span{background:var(--sel);border-color:var(--sel-line);color:var(--sel-ink);box-shadow:inset 0 0 0 1px var(--sel-line)}
+.picks input:focus-visible+span{outline:3px solid var(--focus);outline-offset:2px}
+.answers{display:grid;gap:7px}
+.answers label{display:flex;align-items:flex-start;gap:12px;margin:0;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);font-weight:450;font-size:15px;line-height:1.45;cursor:pointer}
+.answers input{flex:none;width:20px;height:20px;margin:1px 0 0;accent-color:var(--sel-line)}
+.answers label:has(input:checked){background:var(--sel);border-color:var(--sel-line);color:var(--sel-ink)}
+.answers input:checked+span{font-weight:650}
+.hint{color:var(--muted);font-size:13px;margin-top:6px}
+.error{color:var(--danger);font-size:13.5px;font-weight:600;margin-top:7px}
+.row.bad{border-left:3px solid var(--danger);padding-left:12px}
+.row[data-row$="_seg"]{margin-top:14px;border-top:3px solid var(--accent)}
+.row[data-row$="_seg"] label{color:var(--kicker);font-size:17px;font-weight:800}
+.act{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.resultcol{position:sticky;top:84px;max-height:calc(100vh - 100px);overflow:auto}
+.outbox{border-top:5px solid var(--accent)}
+.outbox .big{display:block;font-size:clamp(30px,3.4vw,42px);font-weight:800;letter-spacing:-.02em;line-height:1.12;margin:2px 0 8px;overflow-wrap:anywhere}
+.outbox p,.info p,.about-card p{color:var(--muted);line-height:1.55}
+.outbox ul{padding-left:20px;color:var(--muted);font-size:14px;line-height:1.5;margin:10px 0 0}
+progress{width:100%;height:8px;margin-top:10px;accent-color:var(--accent)}
+.info{margin-top:12px}
+.info a{font-size:14px;line-height:1.45;display:inline-block;margin-top:8px}
+.info summary{cursor:pointer;font-weight:700}
+.info p+p{margin-top:8px}
+.verbose{display:flex;gap:8px;margin-top:14px;font-size:13.5px;color:var(--muted);line-height:1.4}
+.verbose input{accent-color:var(--sel-line);margin:2px 0}
+textarea{min-height:140px;margin-top:10px;font-size:14px}
+.dock{display:none}
+
+/* О приложении */
+.about-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:24px}
+.about-card h2{font-size:18px;font-weight:800;margin-bottom:8px}
+.about-card p+p{margin-top:8px}
+.about-card.wide{margin-top:20px;max-width:760px}
+.about-card .primary{margin-top:14px}
+.changes{color:var(--muted);line-height:1.55;padding-left:20px;margin:0}
+.segmented{display:inline-flex;margin-top:14px;border:1.5px solid var(--line-strong);border-radius:10px;overflow:hidden}
+.segmented button{border:0;background:var(--surface);padding:10px 16px;font-size:14px;font-weight:700;min-height:44px}
+.segmented button+button{border-left:1.5px solid var(--line-strong)}
+.segmented button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+
+/* Нижняя навигация, подвал, уведомления */
+.tabbar{display:none}
+footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:18px;padding-bottom:26px;font-size:12.5px;color:var(--muted)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:70;background:var(--ink);color:var(--bg);padding:11px 16px;border-radius:10px;font-weight:600;font-size:14px;max-width:92vw;transition:opacity .2s,transform .2s}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* Схемы */
+.atlas{margin:22px 0 4px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:0 18px;box-shadow:var(--shadow)}
+.atlas summary{font-weight:800;cursor:pointer;padding:15px 0;line-height:1.35}
+.atlas summary span{display:inline-block;margin-left:6px;font-size:11px;padding:1px 7px;border-radius:999px;background:var(--surface-2);color:var(--muted);vertical-align:middle}
+.atlas p,.plate-hint{font-size:14px;color:var(--muted);line-height:1.48}
+.plate-hint{margin:6px 0 14px;font-size:13px}
+.plate-grid{display:grid;grid-template-columns:repeat(var(--qty),minmax(170px,1fr));gap:10px;padding:8px 2px;margin:6px -2px 0;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin}
+.plate{display:flex;flex-direction:column;gap:4px;position:relative;width:100%;min-width:0;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:7px 7px 11px;color:var(--ink);text-align:left;font-size:13px;line-height:1.35;scroll-snap-align:center;cursor:zoom-in}
+.plate b,.plate>span:last-child{padding:0 4px;overflow-wrap:anywhere}
+.plate b{font-size:15px;margin-top:4px}
+.plate>span:last-child{color:var(--muted)}
+.plate .plate-pic{display:grid;place-items:center;background:var(--figure);border-radius:8px;overflow:hidden}
+.plate-pic svg{display:block;width:100%;height:auto;max-height:154px}
+.plate:hover{border-color:var(--sel-line)}
+.plate[aria-current=true]{background:var(--sel);border-color:var(--sel-line)}
+.plate[aria-current=true]::before{content:"✓";position:absolute;top:4px;left:4px;z-index:1;background:var(--sel-line);color:#fff;font-size:13px;border-radius:50%;width:22px;height:22px;text-align:center;line-height:22px}
+#viewer{width:min(640px,95vw);padding:0;border:0;border-radius:18px;color:var(--ink);background:var(--surface);max-height:93dvh;overflow-y:auto;overscroll-behavior:contain;box-shadow:0 12px 64px rgba(0,0,0,.4)}
+#viewer:not([open]){display:none}
+#viewer[open]{display:block;position:fixed;inset:0;margin:auto}
+#viewer::backdrop{background:rgba(5,11,28,.7)}
+.viewer-head,.viewer-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 18px;background:var(--surface);position:sticky;z-index:2}
+.viewer-head{top:0}
+.viewer-nav{bottom:0;border-top:1px solid var(--line)}
+#viewer button{background:var(--surface-2);color:var(--ink);font-weight:700;min-height:44px;min-width:44px;border:0;border-radius:9px;padding:8px 14px}
+#viewer .viewer-head button{font-size:26px;padding:0;line-height:1}
+#plate-stage{padding:0 18px 16px}
+#plate-stage svg{display:block;width:100%;max-height:43vh;height:auto;background:var(--figure);border-radius:12px}
+#plate-stage h2{margin:15px 0 6px;font-size:20px;line-height:1.3}
+#plate-stage p{line-height:1.55;color:var(--muted)}
+#plate-stage .plate-key{margin-top:11px;font-size:14px}
+#plate-pos{font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* Планшет */
+@media (max-width:980px){
+ .layout{grid-template-columns:200px minmax(0,1fr);gap:20px}
+ .detail{grid-template-columns:minmax(0,1.2fr) minmax(250px,.85fr)}
+}
+
+/* Телефон */
+@media (max-width:760px){
+ html{scroll-padding-top:120px}
+ .top,main,footer{padding-left:16px;padding-right:16px}
+ .top{height:56px;gap:12px}
+ .brand{font-size:18px}.brand svg{width:30px;height:30px}
+ .topnav,footer{display:none}
+ main{padding-bottom:calc(92px + var(--safe-b))}
+ body[data-page=tool] main{padding-bottom:calc(104px + var(--safe-b))}
+ .hero{padding:22px 0 2px}
+ h1{font-size:30px}
+ .lead{font-size:15px}
+ .searchbar{position:sticky;top:56px;z-index:30;margin:14px -16px 10px;padding:8px 16px 10px;background:var(--bg)}
+ .search-wrap{height:50px}
+ .layout{display:block}
+ .sidebox{display:none}
+ .grouprow{display:flex;gap:8px;overflow-x:auto;margin:0 -16px 14px;padding:2px 16px}
+ .routes-wrap{margin-bottom:18px}
+ .routes{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:2px 16px}
+ .collection h2{font-size:19px}
+ .cards{grid-template-columns:1fr;gap:10px}
+ .card a{padding:13px 0 14px 16px}
+ .card strong{font-size:17px}
+ .back{margin:14px 0 10px}
+ .titleline h1{font-size:28px}
+ .detail{display:block;margin-top:16px}
+ .sheet,.outbox,.info,.about-card{padding:16px;border-radius:12px}
+ .resultcol{position:static;max-height:none;overflow:visible;margin-top:12px}
+ .act .primary,.act .subtle{flex:1}
+ .picks label{flex:1 1 0}
+ .picks.many{display:grid;grid-template-columns:1fr 1fr}
+ .picks span{width:100%;min-width:0;padding:9px 10px}
+ .entry input{max-width:none}
+ .atlas{padding:0 12px;margin-top:16px}
+ .plate-grid{grid-template-columns:repeat(var(--qty),minmax(min(62vw,230px),1fr))}
+ .about-grid{grid-template-columns:1fr}
+ .segmented{display:flex}.segmented button{flex:1}
+ #toast{bottom:calc(88px + var(--safe-b))}
+ /* нижняя навигация */
+ .tabbar{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--surface);border-top:1px solid var(--line);padding-bottom:var(--safe-b);box-shadow:var(--dock-shadow)}
+ .tabbar a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 0 8px;font-size:11.5px;font-weight:700;letter-spacing:.02em;color:var(--muted);text-decoration:none;position:relative}
+ .tabbar a[aria-current=page]{color:var(--kicker)}
+ .tabbar a[aria-current=page]::before{content:"";position:absolute;top:0;left:30%;right:30%;height:3px;border-radius:0 0 3px 3px;background:var(--accent)}
+ body[data-page=tool] .tabbar{display:none}
+ /* панель результата */
+ body[data-page=tool] .dock{display:flex;align-items:center;gap:12px;position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--surface);border-top:1px solid var(--line);box-shadow:var(--dock-shadow);padding:10px 16px calc(10px + var(--safe-b));transition:transform .2s}
+ .dock.away{transform:translateY(110%)}
+ .dock-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+ .dock-label{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .dock-info strong{font-size:17px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .dock-bar{display:block;height:4px;border-radius:2px;background:var(--surface-2);overflow:hidden;margin-top:4px}
+ .dock-bar i{display:block;height:100%;background:var(--accent);transition:width .2s}
+ .dock .primary{flex:none;min-height:46px;padding:10px 14px}
+}
+@media (max-width:380px){.picks.many{grid-template-columns:1fr}.brand span{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{
+ .appbar,.tabbar,.dock,footer,.back,.star,.act,.sheet,.atlas,.verbose,#toast,.skip{display:none!important}
+ body{background:#fff;color:#000}.detail{display:block}.resultcol{position:static;max-height:none}.outbox,.info{box-shadow:none;border:1px solid #888}
+}
+</style></head>
+<body data-page="home"><a class="skip" href="#main">К содержанию</a>
+<header class="appbar"><div class="top">
+ <a href="#/" class="brand" aria-label="АнгиоШкалы, каталог"><svg aria-hidden="true" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#fff"/><path d="M22 52c1-10 5-16 10-20" stroke="#0b1f4f" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M32 32c2-6 3-12 2-19" stroke="#0b1f4f" stroke-width="5.5" stroke-linecap="round" fill="none"/><path d="M32 32c7-1 13-4 16-11" stroke="#0b1f4f" stroke-width="4.5" stroke-linecap="round" fill="none"/><circle cx="26" cy="42" r="4" fill="#d4213d"/></svg><span>АнгиоШкалы</span></a>
+ <nav class="topnav" aria-label="Разделы"><a data-tab="home" href="#/">Каталог</a><a data-tab="fav" href="#/fav">Избранное</a><a data-tab="about" href="#/about">О приложении</a></nav>
+ <button type="button" class="iconbtn" id="themeBtn"></button>
+</div></header>
+<main id="main" tabindex="-1"></main>
+<footer><span>АнгиоШкалы · версия 1.3.0 · 14.12.2026</span><span id="offline"></span></footer>
+<nav class="tabbar" aria-label="Разделы">
+ <a data-tab="home" href="#/"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>Каталог</a>
+ <a data-tab="fav" href="#/fav"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>Избранное</a>
+ <a data-tab="about" href="#/about"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.6v.1"/></svg>О приложении</a>
+</nav>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>globalThis.ANGIO_STANDALONE=true;</script><script>"use strict";
+// АнгиоШкалы · расчётный модуль. Без обращения к странице: подключается в браузере и в автотестах.
+const VERSION="1.3.1", BUILD_DATE="14.12.2026";
+const catalog = [];
+const groups = {
+  pe: "ТЭЛА и ТГВ", coronary: "Коронарные вмешательства", neuro: "Сонные артерии и инсульт",
+  limb: "Артерии конечностей", kidney: "Почки и контраст", aorta: "Аорта", access: "Сосудистый доступ"
+};
+const references = {
+  esc: ["ESC 2019 · таблицы 4, 5, 7 и 8", "https://doi.org/10.1093/eurheartj/ehz405"],
+  aha: ["AHA/ACC 2026 · рисунок 2", "https://doi.org/10.1161/CIR.0000000000001415"],
+  nice: ["NICE NG158 · таблицы Wells", "https://www.nice.org.uk/guidance/ng158/chapter/recommendations"],
+  pesi: ["Aujesky et al., 2005 · таблица 2", "https://doi.org/10.1164/rccm.200506-862OC"],
+  bova: ["Bova et al., 2014 · Eur Respir J 44:694–703", "https://doi.org/10.1183/09031936.00006114"],
+  hestia: ["Zondag et al., 2011 · Hestia Study, J Thromb Haemost 9:1500–07", "https://doi.org/10.1111/j.1538-7836.2011.04388.x"],
+  pad: ["ESC 2024 · периферические артерии и аорта", "https://doi.org/10.1093/eurheartj/ehae179"],
+  gv: ["Global Vascular Guidelines · таблицы 3.2–3.5", "https://doi.org/10.1016/j.jvs.2019.02.016"],
+  carotid: ["ESVS 2023 · оценка стеноза ВСА", "https://doi.org/10.1016/j.ejvs.2022.04.011"],
+  nih: ["NINDS · методика NIH Stroke Scale", "https://www.ninds.nih.gov/health-information/stroke/assess-and-treat/nih-stroke-scale"],
+  stroke: ["AHA/ASA 2026 · острый ишемический инсульт", "https://doi.org/10.1161/STR.0000000000000513"],
+  grace: ["Granger et al., 2003 · GRACE, Arch Intern Med 163:2345", "https://doi.org/10.1001/archinte.163.19.2345"],
+  arc: ["ARC-2 · определения конечных точек", "https://doi.org/10.1161/CIRCULATIONAHA.117.029289"],
+  killip: ["Killip и Kimball, 1967", "https://doi.org/10.1016/0002-9149(67)90023-9"],
+  timi: ["Antman et al., 2000 · TIMI risk score, JAMA 284:835", "https://doi.org/10.1001/jama.284.7.835"],
+  flow: ["TIMI Study Group · TIMI trial, 1985", "https://doi.org/10.1056/NEJM198504043121435"],
+  ellis: ["GNOCCI · классификация Ellis, рисунок 1", "https://doi.org/10.1161/JAHA.121.024492"],
+  hbr: ["Urban et al., 2019 · ARC-HBR, Eur Heart J 40:2632–53", "https://doi.org/10.1093/eurheartj/ehz372"],
+  barc: ["BARC · исходное определение", "https://doi.org/10.1161/CIRCULATIONAHA.110.009449"],
+  def: ["DEFINITION · критерии сложности бифуркаций", "https://pmc.ncbi.nlm.nih.gov/articles/PMC10015477/"],
+  saw: ["ESC SCAD position paper, 2018", "https://doi.org/10.1093/eurheartj/ehy080"],
+  nhlbi: ["NHLBI · ангиографические признаки диссекции", "https://pmc.ncbi.nlm.nih.gov/articles/PMC11781370/"],
+  mi: ["Четвёртое универсальное определение ИМ · раздел 9", "https://doi.org/10.1161/CIR.0000000000000617"],
+  nkf: ["NKF · CKD-EPI 2021", "https://www.kidney.org/ckd-epi-creatinine-equation-2021"],
+  cg: ["Cockcroft и Gault, 1976", "https://doi.org/10.1159/000180580"],
+  contrast: ["Laskey et al., 2007 · V/CrCl при ЧКВ", "https://doi.org/10.1016/j.jacc.2007.03.058"],
+  barbeau: ["AHA · трансрадиальный доступ", "https://doi.org/10.1161/HCV.0000000000000035"],
+  jcto: ["J-CTO · таблица признаков", "https://pmc.ncbi.nlm.nih.gov/articles/PMC4882380/"],
+  sah: ["AHA/ASA 2023 · аневризматическое САК", "https://doi.org/10.1161/STR.0000000000000436"],
+  syntax: ["Официальный калькулятор SYNTAX", "https://officialsyntaxscore.com/"]
+};
+function num(key,label,unit,min,max,integer=false){return {key,label,unit,min,max,integer,type:"number"}}
+function choice(key,label,options){return {key,label,options,type:"choice"}}
+function yes(key,label){return choice(key,label,["Нет","Да"])}
+function when(f,condition){return {...f,condition}}
+function active(f,v){return !f.condition || f.condition(v)}
+function add(id,group,title,subtitle,source,fields,calc,note="",aliases="",kind="Расчёт"){
+  catalog.push({id,group,title,subtitle,source,fields,calc,note,aliases,kind});
+}
+function ranked(id,group,title,subtitle,source,labels,note="",aliases=""){
+  const field=choice("grade","Клинический или ангиографический признак",labels);
+  add(id,group,title,subtitle,source,[field],v=>result(labels[v.grade].split(" — ")[0],labels[v.grade].split(" — ").slice(1).join(" — ")),note,aliases,"Классификация");
+}
+function result(value,detail="",steps=[]){return {value:String(value),detail,steps}}
+function stop(message){return {blocked:true,detail:message}}
+function points(terms,interpret){const s=terms.reduce((a,t)=>a+t[1],0);return result(fmt(s)+" балл.",interpret(s),terms.filter(t=>t[1]!==0).map(([k,n])=>k+" "+(n>0?"+":"")+n))}
+function sumTool(id,group,title,subtitle,source,items,interpret,note="",aliases=""){
+  const fields=items.map(([l],i)=>yes("q"+i,l));
+  add(id,group,title,subtitle,source,fields,v=>{
+    const terms=items.map(([label,weight],i)=>[label,weight*v["q"+i]]);
+    const calculated=points(terms,interpret);
+    if(id==="hestia") calculated.value="Критериев: "+terms.filter(([,score])=>score).length;
+    return calculated;
+  },note,aliases);
+}
+function fmt(n,dec=1){return n.toLocaleString("ru-RU",{maximumFractionDigits:dec})}
+function round2(n){return Math.round(n*100+1e-9)/100}
+function fmt2(n){return n.toLocaleString("ru-RU",{minimumFractionDigits:2,maximumFractionDigits:2})}
+function readValue(field,raw){
+  if(raw==null || String(raw).trim()==="")return undefined;
+  if(field.type==="segments")return parseSegments(raw,field.allowNone)!==null?String(raw).trim():NaN;
+  const text=String(raw).trim().replace(",",".");
+  if(!/^-?(?:\d+(?:\.\d+)?|\.\d+)$/.test(text))return NaN;
+  const n=Number(text);
+  if(field.type==="choice")return Number.isInteger(n)&&n>=0&&n<field.options.length?n:NaN;
+  return n>=field.min&&n<=field.max&&(!field.integer||Number.isInteger(n))?n:NaN;
+}
+function evaluate(tool,raw){
+  const values={},missing=[],invalid=[];
+  for(const field of tool.fields){
+    if(!active(field,values))continue;
+    const value=readValue(field,raw[field.key]);
+    if(value===undefined)missing.push(field.key);
+    else if(typeof value==="number"&&!Number.isFinite(value))invalid.push(field.key);
+    else values[field.key]=value;
+  }
+  if(missing.length||invalid.length)return {missing,invalid,values};
+  return {values,out:tool.calc(values),missing,invalid};
+}
+const age=num("age","Возраст","лет",18,125,true), hr=num("hr","Частота сердечных сокращений","/мин",1,350,true),
+bp=num("bp","Систолическое давление","мм рт. ст.",1,350,true),sat=num("sat","Насыщение крови кислородом","%",1,100),
+sex=choice("sex","Пол для расчёта",["Мужской","Женский"]),side=choice("side","Сторона",["Правая","Левая"]);
+const sideName=v=>["справа","слева"][v.side];
+const pe="pe",cor="coronary",neuro="neuro",limb="limb",kidney="kidney";
+
+
+const onco=yes("cancer","Онкологическое заболевание в анамнезе");
+const chf=yes("chf","Хроническая сердечная недостаточность"), lung=yes("lung","Хроническое заболевание лёгких");
+const rv=yes("rv","Дисфункция правого желудочка по ЭхоКГ или КТ"), troponin=yes("trop","Повышен сердечный тропонин");
+add("spesi",pe,"sPESI","Подтверждённая ТЭЛА · прогноз на 30 суток","esc",
+ [age,hr,bp,sat,onco,yes("cardio","Хроническая сердечная недостаточность и/или заболевание лёгких")],
+ v=>points([["Возраст >80",+(v.age>80)],["ЧСС ≥110",+(v.hr>=110)],["САД <100",+(v.bp<100)],["Сатурация <90%",+(v.sat<90)],["Онкологический анамнез",v.cancer],["Сердечно-лёгочное заболевание",v.cardio]],
+ s=>s===0?"Низкий риск общей смертности за 30 суток":"Повышенный риск общей смертности за 30 суток"),
+ "При сочетании сердечной недостаточности и заболевания лёгких начисляется один балл.","спеси спэси пези песи прогноз тромболизис");
+add("pesi",pe,"PESI","Подтверждённая ТЭЛА · класс I–V","pesi",
+ [age,sex,onco,chf,lung,hr,bp,num("rr","Частота дыхания","/мин",1,100,true),num("temp","Температура","°C",20,46),yes("alter","Нарушенное сознание"),sat],
+ v=>points([["Возраст",v.age],["Мужской пол",v.sex===0?10:0],["Онкологический анамнез",30*v.cancer],["ХСН",10*v.chf],["Заболевание лёгких",10*v.lung],["ЧСС ≥110",20*(v.hr>=110)],["САД <100",30*(v.bp<100)],["ЧДД ≥30",20*(v.rr>=30)],["Температура <36",20*(v.temp<36)],["Нарушенное сознание",60*v.alter],["Сатурация <90%",20*(v.sat<90)]],
+ s=>"Класс "+(s<=65?"I":s<=85?"II":s<=105?"III":s<=125?"IV":"V")+" · общая смертность за 30 суток"),
+ "Используется оригинальная модель Aujesky 2005, включая порог ЧДД ≥30/мин.","пези песи прогноз");
+add("geneva",pe,"Revised Geneva","Подозрение на ТЭЛА · дотестовая вероятность","esc",
+ [age,hr,yes("prior","ТГВ или ТЭЛА в анамнезе"),yes("surg","Операция или перелом за последний месяц"),yes("ca","Активный рак или ремиссия менее 1 года"),yes("hemo","Кровохарканье"),yes("leg","Односторонняя боль в ноге"),yes("palp","Боль при пальпации глубоких вен ноги вместе с односторонним отёком")],
+ v=>points([["Возраст >65",+(v.age>65)],["ЧСС",v.hr>=95?5:v.hr>=75?3:0],["Предшествующая ВТЭО",3*v.prior],["Операция/перелом",2*v.surg],["Рак",2*v.ca],["Кровохарканье",2*v.hemo],["Боль в ноге",3*v.leg],["Пальпация и отёк",4*v.palp]],
+ s=>"Два уровня: ТЭЛА "+(s>=6?"вероятна":"маловероятна")+". Три уровня: "+(s<=3?"низкая":s<=10?"промежуточная":"высокая")+" вероятность."),
+ "Полная пересмотренная Женевская шкала. Для взрослых с подозрением на ТЭЛА.","женева женевская женева генева geneva");
+add("wellspe",pe,"Wells для ТЭЛА","Подозрение на ТЭЛА · две интерпретации","nice",
+ [hr,yes("dvt","Клинические признаки ТГВ (отёк и болезненность глубоких вен)"),yes("alt","ТЭЛА вероятнее альтернативного диагноза"),yes("imm","Иммобилизация ≥3 суток или операция за 4 недели"),yes("prior","ТГВ или ТЭЛА в анамнезе"),yes("hem","Кровохарканье"),yes("ca","Рак: лечение сейчас, за 6 месяцев или паллиативная помощь")],
+ v=>points([["ЧСС >100",1.5*(v.hr>100)],["Признаки ТГВ",3*v.dvt],["Вероятнее альтернативы",3*v.alt],["Иммобилизация/операция",1.5*v.imm],["Предыдущая ВТЭО",1.5*v.prior],["Кровохарканье",v.hem],["Рак",v.ca]],s=>"Два уровня: ТЭЛА "+(s>4?"вероятна":"маловероятна")+". Три уровня: "+(s<2?"низкая":s<=6?"промежуточная":"высокая")+" вероятность."),
+ "Критерии и трёхуровневая интерпретация также приведены в AHA/ACC 2026, таблица 3.","веллс уэллс вэллс");
+sumTool("wellsdvt",pe,"Wells для ТГВ","Подозрение на тромбоз глубоких вен ноги","nice",
+ [["Активный рак (лечение сейчас, за 6 месяцев или паллиативная помощь)",1],["Паралич, парез или недавняя гипсовая иммобилизация ноги",1],["Постельный режим ≥3 суток или крупная операция под общей/регионарной анестезией за 12 недель",1],["Болезненность по ходу глубоких вен",1],["Отёк всей ноги",1],["Окружность голени больше на ≥3 см (10 см ниже бугристости большеберцовой кости)",1],["Ямочный отёк преимущественно поражённой ноги",1],["Расширенные поверхностные коллатерали без варикоза",1],["Документированный ТГВ в прошлом",1],["Альтернативный диагноз как минимум столь же вероятен",-2]],s=>s>=2?"ТГВ вероятен":"ТГВ маловероятен","","веллс уэллс тромбоз");
+sumTool("hestia",pe,"Hestia","Исключающие критерии амбулаторного ведения","hestia",
+ ["Гемодинамическая нестабильность","Потребность в тромболизисе или эмболэктомии","Активное кровотечение или высокий геморрагический риск","Кислород >24 ч для поддержания сатурации >90%","ТЭЛА возникла на фоне антикоагуляции","Внутривенное обезболивание нужно >24 ч","Медицинская или социальная причина оставаться в стационаре >24 ч","Клиренс креатинина по Cockcroft–Gault <30 мл/мин","Тяжёлая печёночная недостаточность","Беременность","Документированная гепарин-индуцированная тромбоцитопения в анамнезе"].map(t=>[t,1]),
+ s=>s?"Есть критерии, исключающие амбулаторное ведение по Hestia":"Исключающих критериев Hestia не выявлено. Для выписки нужна клиническая оценка.",
+ "К повышенному риску относятся, в частности, ЖКК за 14 суток, инсульт за 4 недели, операция за 2 недели, геморрагический диатез, тромбоциты <75×10⁹/л, САД >180 или ДАД >110 мм рт. ст.","гестия хестия");
+add("bova",pe,"Bova","Гемодинамически стабильная ТЭЛА · риск осложнений","bova",
+ [yes("unstable","Гемодинамическая нестабильность"),bp,hr,rv,troponin],
+ v=>v.unstable||v.bp<90?stop("Bova применима при гемодинамически стабильной ТЭЛА."):points([["САД 90–100",2*(v.bp<=100)],["ЧСС ≥110",+(v.hr>=110)],["Дисфункция ПЖ",2*v.rv],["Тропонин",2*v.trop]],s=>"Стадия "+(s<=2?"I":s<=4?"II":"III")+" · риск связанных с ТЭЛА осложнений за 30 суток"),"","бова");
+const instability=choice("unstable","Гемодинамика по ESC",["Стабильная","Остановка кровообращения","Обструктивный шок","Стойкая гипотензия"]);
+const clinical=choice("risk","Клиническая тяжесть",["PESI I–II или sPESI 0","PESI III–V или sPESI ≥1"]);
+add("escpe",pe,"ESC 2019","Подтверждённая ТЭЛА · риск ранней смерти","esc",
+ [instability,...[clinical,rv,troponin].map(f=>when(f,v=>v.unstable===0))],
+ v=>result(v.unstable>0?"Высокий риск":v.risk&&v.rv&&v.trop?"Промежуточно-высокий риск":v.risk||v.rv||v.trop?"Промежуточно-низкий риск":"Низкий риск","Ранняя госпитальная или 30-дневная смертность."),
+ "Шок: САД <90 или вазопрессор для САД ≥90 при адекватном наполнении вместе с гипоперфузией. Стойкая гипотензия: САД <90 или падение ≥40 более 15 мин, исключив аритмию, гиповолемию и сепсис. При стабильной гемодинамике эта форма требует полных данных по ПЖ и тропонину.","еск еск тэла катетерный тромболизис тромбэктомия");
+const severity=choice("state","Выберите наиболее тяжёлое текущее состояние",["Стабильное течение","Преходящая гипотензия (САД <90 или падение >40, менее 15 мин либо ответ на инфузию)","Нормотензивный шок с гипоперфузией","Повторная или стойкая гипотензия с кардиогенным шоком","Рефрактерный шок или остановка кровообращения"]);
+add("ahape",pe,"AHA/ACC 2026","Подтверждённая ТЭЛА · категории A–E","aha",
+ [severity,when(yes("sym","Симптомы, связанные с ТЭЛА"),v=>v.state===0),when(yes("inc","Случайная находка при обследовании по иной причине"),v=>v.state===0&&v.sym===0),
+ when(choice("risk","Тяжесть по выбранной шкале",["Низкая (PESI ≤85, sPESI 0 или Bova ≤4)","Повышенная (PESI >85, sPESI ≥1 или Bova >4)"]),v=>v.state===0&&v.sym===1),
+ when(yes("sub","Только субсегментарная ТЭЛА"),v=>v.state===0&&v.sym===1&&v.risk===0),
+ when(rv,v=>v.state===0&&v.risk===1),when(yes("bio","Повышен ≥1 кардиальный биомаркер (тропонин или натрийуретический пептид)"),v=>v.state===0&&v.risk===1),
+ when(yes("rc","Сатурация <90%, ЧДД ≥30 или нужен дополнительный кислород"),v=>v.state===0&&v.risk===1),
+ when(yes("rd","Кислород >6 л/мин через носовые канюли или маска с резервуаром"),v=>v.state===1||v.state===2),
+ when(yes("re","Гипоксемическая или вентиляционная дыхательная недостаточность"),v=>v.state>=3)],
+ v=>{let c;if(v.state)c=["","D1","D2","E1","E2"][v.state];else if(!v.sym){if(!v.inc)return stop("Для категории A требуется случайно выявленная бессимптомная ТЭЛА. Уточните контекст.");c="A"}else if(!v.risk)c=v.sub?"B1":"B2";else c="C"+(1+v.rv+v.bio);
+ return result(c+(v.rc||v.rd||v.re?"R":""),"Клиническая категория по рисунку 2. Выбор реперфузии требует оценки течения, риска кровотечения и доступных методов.");},
+ "Нормотензивный шок оценивается по органной гипоперфузии, включая лактат >2 ммоль/л, олигурию, ОПП или нарушение сознания. Категорию пересматривают при изменении состояния. Дыхательный модификатор R добавляют к категориям C–E при выраженном нарушении оксигенации или дыхания; при расхождении дыхательной и гемодинамической оценки выбирают более высокую категорию. Конкретные критерии R в этой форме требуют сверки с рисунком 2 руководства до клинической приёмки.","аха acc катетерный тромболизис тромбэктомия");
+
+
+const killipGrades=["I — без признаков сердечной недостаточности","II — влажные хрипы менее чем над половиной лёгочных полей, III тон или венозный застой","III — отёк лёгких","IV — кардиогенный шок с гипоперфузией"];
+ranked("killip",cor,"Killip","Острый ИМ · тяжесть сердечной недостаточности","killip",killipGrades,"Оценивайте по клинике в момент осмотра.","киллип");
+function band(value,lowerBounds,values){let idx=0;while(idx<lowerBounds.length&&value>=lowerBounds[idx])idx++;return values[idx]}
+add("grace",cor,"GRACE","ОКС без подъёма ST · госпитальная летальность","grace",
+ [age,hr,bp,choice("unit","Единицы креатинина",["мкмоль/л","мг/дл"]),when(num("umol","Креатинин","мкмоль/л",1,5000),v=>v.unit===0),when(num("mg","Креатинин","мг/дл",0.01,56),v=>v.unit===1),choice("k","Класс Killip",killipGrades),yes("arrest","Остановка кровообращения при поступлении"),yes("st","Смещение сегмента ST"),yes("enzyme","Повышены маркеры некроза миокарда")],
+ v=>points([["Возраст",band(v.age,[30,40,50,60,70,80,90],[0,8,25,41,58,75,91,100])],["ЧСС",band(v.hr,[50,70,90,110,150,200],[0,3,9,15,24,38,46])],["САД",band(v.bp,[80,100,120,140,160,200],[58,53,43,34,24,10,0])],["Креатинин",band(mgdl(v),[.4,.8,1.2,1.6,2,4],[1,4,7,10,13,21,28])],["Killip",[0,20,39,59][v.k]],["Остановка кровообращения",39*v.arrest],["ST",28*v.st],["Маркеры",14*v.enzyme]],s=>s<=108?"Низкий риск госпитальной смерти (<1%)":s<=140?"Промежуточный риск госпитальной смерти (1–3%)":"Высокий риск госпитальной смерти (>3%)"),
+ "Исходная госпитальная номограмма GRACE при поступлении. Расчёт GRACE 2.0 в эту сборку не входит.","грейс грэйс");
+add("medina",cor,"Medina","Три сегмента коронарной бифуркации","bifarc",
+ [yes("p","Стеноз ≥50% проксимального сегмента основной ветви"),yes("d","Стеноз ≥50% дистального сегмента основной ветви"),yes("s","Стеноз ≥50% боковой ветви")],v=>result([v.p,v.d,v.s].join(","),v.s&&(v.p||v.d)?"Истинная бифуркация":"Порядок: проксимальный сегмент, дистальный сегмент, боковая ветвь."),"","медина бифуркация");
+ranked("flow",cor,"TIMI flow","Ангиографический кровоток в эпикардиальной артерии","flow",["0 — контраст не проходит за препятствие","1 — прохождение контраста за препятствие без полного заполнения дистального русла","2 — дистальное русло заполняется полностью, поступление или выведение замедлено","3 — нормальное поступление и вымывание контраста"],"","тими кровоток");
+ranked("ellis",cor,"Ellis","Коронарная перфорация при вмешательстве","ellis",["I — экстралюминальный кратер без экстравазации","II — пропитывание миокарда или перикарда без струйной экстравазации","III — струйная экстравазация через явный дефект ≥1 мм","III CS — контраст поступает в анатомическую полость, например камеру сердца или коронарный синус"],"","эллис перфорация");
+const hbrFields=[
+ choice("ckd","Почечная функция",["рСКФ ≥60","рСКФ от 30 до <60","рСКФ <30 или терминальная ХБП"]),
+ choice("hb","Гемоглобин",["Мужчина ≥130 или женщина ≥120 г/л","Мужчина 110–<130 или женщина 110–<120 г/л","<110 г/л"]),
+ choice("bleed","Спонтанное кровотечение с госпитализацией или трансфузией",["Критериев нет","За последние 12 месяцев, без большого критерия","За последние 6 месяцев или повторное в любое время"]),
+ choice("stroke","Инсульт и внутричерепная патология",["Критериев нет","Ишемический инсульт вне большого критерия","Спонтанное ВЧК когда-либо, травматическое ВЧК за 12 мес., АВМ мозга или ишемический инсульт с NIHSS ≥5 за 6 мес."]),
+ yes("old","Возраст ≥75 лет"),yes("nsaid","Длительный приём пероральных НПВП или стероидов"),
+ ...["Предполагаемая длительная пероральная антикоагуляция (за исключением сосудистых доз)","Исходные тромбоциты <100×10⁹/л","Хронический геморрагический диатез","Цирроз печени с портальной гипертензией","Активный рак: диагноз за 12 мес. или продолжающееся лечение, кроме немеланомного рака кожи","Крупная неотложимая операция на ДАТТ","Крупная операция или тяжёлая травма за 30 дней до ЧКВ"].map((t,i)=>yes("maj"+i,t))];
+add("hbr",cor,"ARC-HBR","Высокий риск кровотечения на момент ЧКВ","hbr",hbrFields,
+ v=>{let major=0,minor=v.old+v.nsaid;const steps=[];for(const f of hbrFields){const x=v[f.key];if(["ckd","hb","bleed","stroke"].includes(f.key)){major+=+(x===2);minor+=+(x===1)}else if(f.key.startsWith("maj"))major+=x;if(x)steps.push(f.type==="choice"&&f.options.length>2?f.options[x]:f.label)}
+ return result(major>=1||minor>=2?"Высокий риск":"Критерии HBR не достигнуты","Больших критериев: "+major+". Малых: "+minor+". Порог: ≥1 большого или ≥2 малых.",steps)}, "","арк кровотечения");
+ranked("barc",cor,"BARC","Классификация кровотечений","barc",["0 — кровотечения нет","1 — кровотечение без внеплановой оценки или лечения","2 — явное кровотечение, требующее обследования, нехирургического вмешательства или усиления помощи при отсутствии типов 3–5","3a — явное кровотечение с падением Hb на 30–<50 г/л или трансфузией","3b — явное кровотечение с падением Hb ≥50 г/л, тампонада, операция для гемостаза или внутривенная вазоактивная поддержка","3c — внутричерепное или спинальное кровоизлияние либо внутриглазное с нарушением зрения","4 — связанное с АКШ: ВЧК за 48 ч, повторная операция для гемостаза, ≥5 доз аллогенных эритроцитов/цельной крови за 48 ч или отделяемое ≥2 л за 24 ч","5a — вероятное смертельное кровотечение","5b — подтверждённое смертельное кровотечение"],"Оцените наиболее тяжёлый применимый тип. Учитывайте поправку Hb на трансфузии. Для 3b исключены малые стоматологические, носовые, кожные и геморроидальные вмешательства. Для 3c исключены микрокровоизлияния и геморрагическая трансформация.","барк");
+ranked("nhlbi",cor,"NHLBI","Диссекция после коронарного вмешательства","nhlbi",["A — небольшое просветление в просвете без стойкой задержки контраста","B — двойной контур или параллельный ход контраста без значимого депо","C — контраст за контуром просвета сохраняется после его вымывания","D — спиралевидный дефект наполнения","E — новый стойкий дефект наполнения внутри просвета","F — диссекция с нарушением антеградного кровотока или полной окклюзией"],"Для ятрогенной диссекции. При подозрении на спонтанную используйте классификацию Saw.","диссекция");
+ranked("saw",cor,"SCAD по Saw","Спонтанная коронарная диссекция","saw",["1 — несколько просветов или контрастирование стенки","2A — протяжённое диффузное сужение с восстановлением нормального калибра дистальнее","2B — диффузное сужение до конца сосуда","3 — фокальное сужение, имитирующее атеросклероз; для подтверждения требуется внутрисосудистая визуализация","4 — окклюзионный вариант в расширенной классификации ESC"],"Типы 1–3 соответствуют исходной схеме Saw. Тип 4 приведён по расширению ESC.","сау спонтанная диссекция");
+add("definition",cor,"DEFINITION","Сложность коронарной бифуркации","def",
+ [choice("lm","Локализация",["Дистальный ствол ЛКА","Вне ствола ЛКА"]),num("sbl","Длина поражения боковой ветви","мм",0,200),num("sbs","Стеноз боковой ветви","%",0,100),num("angle","Угол бифуркации","°",0,180),num("mv","Референсный диаметр основной ветви","мм",0.1,15),num("mvl","Длина поражения основной ветви","мм",0,200),yes("calc","Умеренный или тяжёлый кальциноз"),yes("multi","Множественные поражения"),yes("thr","Тромб в поражении")],
+ v=>{const maj=v.sbl>=10&&v.sbs>=(v.lm===0?70:90), m=v.calc+v.multi+v.thr+(v.angle<45||v.angle>70)+(v.mv<2.5)+(v.mvl>=25);return result(maj&&m>=2?"Сложная бифуркация":"Критерии сложности не достигнуты","Большой критерий: "+(maj?"да":"нет")+". Малых: "+m+" из 6.")},"Сложная бифуркация требует сочетания большого и как минимум двух малых критериев.","дефинишн медина бифуркации");
+sumTool("jcto",cor,"J-CTO","Хроническая окклюзия · сложность проведения проводника","jcto",[["Тупая проксимальная культя",1],["Кальциноз внутри окклюзии",1],["Изгиб >45° в окклюзии",1],["Длина окклюзии ≥20 мм",1],["Предшествующая неудачная попытка",1]],s=>["Низкая сложность","Промежуточная сложность","Высокая сложность"][s]||"Очень высокая сложность","Исход — прохождение проводником за 30 минут. Итоговый технический успех оценивается отдельно.","сто хко");
+sumTool("timirisk",cor,"TIMI risk score","НС / ИМ без подъёма ST · события за 14 суток","timi",[["Возраст ≥65 лет",1],["≥3 факторов риска ИБС (семейный анамнез, АГ, гиперхолестеринемия, диабет, текущее курение)",1],["Известный коронарный стеноз ≥50%",1],["Аспирин за предшествующие 7 суток",1],["≥2 эпизодов стенокардии за 24 ч",1],["Смещение ST ≥0,5 мм",1],["Повышены кардиальные биомаркеры",1]],s=>"Риск смерти, ИМ или неотложной реваскуляризации за 14 суток: "+(s<=1?"4,7":s===2?"8,3":s===3?"13,2":s===4?"19,9":s===5?"26,2":"40,9")+"% (сумма баллов "+(s<=1?"0–1":s>=6?"6–7":s)+").","Версия для НС/ИМбпST. Частота событий — по когорте TIMI 11B (Antman 2000).","тими риск");
+
+references.wifi=["Mills et al., SVS WIfI · таблица IVa","https://www.jvascsurg.org/article/S0741-5214(13)01515-2/fulltext"];
+const crUnit=choice("unit","Единицы креатинина",["мкмоль/л","мг/дл"]);
+const crFields=[crUnit,when(num("umol","Креатинин","мкмоль/л",1,5000),v=>v.unit===0),when(num("mg","Креатинин","мг/дл",0.01,56),v=>v.unit===1)];
+const mgdl=v=>v.unit===0?v.umol/88.4:v.mg;
+add("ckdepi",kidney,"CKD-EPI 2021","рСКФ по креатинину · взрослые","nkf",[age,sex,...crFields],
+ v=>{const female=v.sex===1;const ratio=mgdl(v)/(female?.7:.9);const gfr=142*Math.min(ratio,1)**(female?-.241:-.302)*Math.max(ratio,1)**-1.2*.9938**v.age*(female?1.012:1);
+ return result(fmt(gfr)+" мл/мин/1,73 м²","Расчётная СКФ, индексированная на площадь поверхности тела.",["Креатинин "+fmt(mgdl(v),3)+" мг/дл"])},"Креатинин должен быть в равновесном состоянии. При ОПП, выраженной потере мышечной массы и крайних антропометрических параметрах точность ограничена.","скф почки креатинин");
+add("cg",kidney,"Cockcroft–Gault","Расчётный клиренс креатинина","cg",[age,sex,num("weight","Масса тела, выбранная для расчёта","кг",15,500),...crFields],
+ v=>result(fmt((140-v.age)*v.weight*(v.sex===1?.85:1)/(72*mgdl(v)))+" мл/мин","Расчётный клиренс креатинина.",["Креатинин "+fmt(mgdl(v),3)+" мг/дл","Масса "+fmt(v.weight)+" кг"]),"Укажите массу по принятой методике. При ожирении и нестабильном креатинине интерпретация требует отдельной оценки.","кокрофт голт клиренс кк");
+add("contrast",kidney,"Объём контраста / КК","Контрастная нагрузка при ЧКВ · V/CrCl","contrast",[num("vol","Суммарный объём контраста","мл",0,2000),num("cl","Клиренс креатинина (Cockcroft–Gault)","мл/мин",0.1,500)],
+ v=>{const r=v.vol/v.cl;return result(fmt(r,2),(r>3.7?"Выше порога 3,7":"Не выше порога 3,7")+", который в исследовании Laskey был независимо связан с ранним повышением креатинина после ЧКВ.",[fmt(v.vol)+" мл / "+fmt(v.cl)+" мл/мин"])},"Индекс экспозиции по Laskey. Порог 3,7 получен в одной когорте ЧКВ; индивидуальный безопасный объём этим отношением не определяется. Вводите неиндексированный клиренс в мл/мин.","контраст нефропатия нагрузка");
+add("nascet",neuro,"NASCET","Стеноз внутренней сонной артерии","carotid",[side,choice("mode","Состояние ВСА",["Обычный стеноз с нормальным дистальным референсом","Подозрение на субокклюзию (near-occlusion)","Подтверждённая окклюзия"]),
+ when(num("narrow","Минимальный остаточный диаметр","мм",0.01,20),v=>v.mode===0),when(num("dist","Диаметр нормальной дистальной ВСА","мм",0.01,20),v=>v.mode===0)],
+ v=>{if(v.mode===1)return result("Подозрение на субокклюзию","ВСА "+sideName(v)+". Процент по обычной формуле неприменим при снижении дистального калибра.");
+ if(v.mode===2)return result("Окклюзия","ВСА "+sideName(v)+". Категория указана по данным визуализации.");
+ if(v.narrow>v.dist)return stop("Остаточный диаметр больше референса. Перепроверьте измерения и пригодность референса.");
+ const percent=100*(1-v.narrow/v.dist);return result((percent>=99.95?"<100":fmt(percent))+"%","Стеноз ВСА "+sideName(v)+" по NASCET.",["(1 − "+fmt(v.narrow,3)+" / "+fmt(v.dist,3)+") × 100%"])},
+ "Референс измеряют выше стеноза в участке ВСА с параллельными стенками. Субокклюзия возможна и без полного дистального коллапса.","наскет наcсет каротидный стент сонная");
+const phase=choice("phase","Момент оценки",["До события (преморбидно)","При поступлении","До процедуры","После процедуры","При выписке","Через 90 суток","Контрольный осмотр"]);
+const mrsGrades=["0 — симптомов нет","1 — симптомы есть, обычная деятельность сохранена","2 — прежняя активность ограничена, бытовые дела выполняет самостоятельно","3 — нуждается в помощи, ходит самостоятельно","4 — не ходит и не обслуживает себя без помощи","5 — прикован к постели, нуждается в постоянном уходе","6 — смерть"];
+add("mrs",neuro,"mRS","Функциональный исход · шкала Рэнкина","stroke",[phase,choice("g","Функциональный статус",mrsGrades)],v=>v.g===6&&v.phase<=2?stop("Проверьте момент оценки для mRS 6."):result(v.g+" / 6",mrsGrades[v.g]+". "+phase.options[v.phase]+"."),"","ранкин рэнкин мрс","Классификация");
+const nihItems=[
+ ["1a. Уровень сознания",["Бодрствует","Реагирует на слабый стимул","Нужно повторное или сильное раздражение","Только рефлексы или реакций нет"]],
+ ["1b. Возраст и текущий месяц",["Два верных ответа","Один верный","Оба неверны"]],
+ ["1c. Выполнение двух команд",["Обе выполнены","Одна","Ни одной"]],
+ ["2. Содружественные движения глаз",["Норма","Частичный парез взора","Насильственная девиация или полный парез"]],
+ ["3. Поля зрения",["Сохранены","Частичная гемианопсия","Полная гемианопсия","Двусторонняя гемианопсия или корковая слепота"]],
+ ["4. Мимика",["Симметрична","Лёгкая асимметрия","Почти полный или полный парез нижней половины","Полный паралич верхней и нижней половины с одной или обеих сторон"]]];
+const motor=["Удерживает","Дрейф без касания опоры","Падает на опору, усилие против тяжести есть","Усилия против тяжести нет","Движений нет","UN — ампутация или анкилоз (указать причину в протоколе)"];
+nihItems.push(...["5a. Левая рука, 10 секунд","5b. Правая рука, 10 секунд","6a. Левая нога, 5 секунд","6b. Правая нога, 5 секунд"].map(l=>[l,motor]),
+ ["7. Атаксия конечностей",["Нет","В одной конечности","В двух","UN — ампутация или анкилоз"]],
+ ["8. Чувствительность",["Норма","Лёгкая или умеренная потеря","Тяжёлая или полная потеря"]],
+ ["9. Речь (афазия)",["Афазии нет","Лёгкая или умеренная","Тяжёлая","Мутизм или глобальная афазия"]],
+ ["10. Дизартрия",["Нет","Лёгкая или умеренная","Тяжёлая, анартрия или мутизм","UN — интубация или физическое препятствие"]],
+ ["11. Игнорирование / угасание",["Нет","В одной модальности","Выраженное игнорирование или более одной модальности"]]);
+add("nihss",neuro,"NIHSS","Неврологический дефицит · оценка 0–42","nih",[phase,...nihItems.map(([l,o],i)=>choice("n"+i,l,o))],
+ v=>{if(v.phase===0)return stop("Для NIHSS укажите момент фактического осмотра после начала события.");let total=0;const impaired=[],unknown=[];nihItems.forEach(([l,o],i)=>{const n=v["n"+i];if(o[n].startsWith("UN"))unknown.push(l);else {total+=n;if(n)impaired.push(l+" +"+n)}});return result(total+" / 42"+(unknown.length?" · есть UN":""),phase.options[v.phase]+"."+(unknown.length?" Не оценены (UN, в сумму не входят): "+unknown.join(", ")+". Причину укажите в протоколе.":""),impaired)},
+ "Заполняет обученный специалист по стандартной методике NINDS. Краткие названия ответов предназначены для записи осмотра. Правила исследования и оценки при афазии, коме и других ограничениях — в оригинальной инструкции.","нихсс нихс нисс инсульт");
+const regions=["C · хвостатое ядро","L · чечевицеобразное ядро","IC · внутренняя капсула","I · островок","M1 · передняя зона на уровне базальных ядер","M2 · латеральная зона на уровне базальных ядер","M3 · задняя зона на уровне базальных ядер","M4 · передняя зона выше базальных ядер","M5 · латеральная зона выше базальных ядер","M6 · задняя зона выше базальных ядер"];
+add("aspects",neuro,"ASPECTS","Ранние ишемические изменения · бассейн СМА","stroke",[side,...regions.map((l,i)=>yes("r"+i,l))],v=>{const affected=regions.filter((_,i)=>v["r"+i]);return result((10-affected.length)+" / 10","Нативная КТ, бассейн СМА "+sideName(v)+".",affected.map(l=>l+" −1"))},"«Да» означает наличие ранних ишемических изменений в указанной области. Оценивать одно полушарие.","аспектс аспекты инсульт");
+ranked("mtici",neuro,"mTICI","Ангиографическая реперфузия после тромбэктомии","stroke",["0 — реперфузии нет","1 — контраст прошёл за окклюзию, существенная перфузия территории отсутствует","2a — реперфузия менее 50% целевой территории","2b — реперфузия ≥50%, но неполная","3 — полная реперфузия целевой территории"],"Пятиступенчатая версия mTICI. Отдельная категория 2c применяется в расширенных версиях.","тици тиси инсульт");
+add("abi",limb,"Лодыжечно-плечевой индекс","ЛПИ для одной конечности в покое","pad",[side,...["Правая плечевая артерия","Левая плечевая артерия","Тыльная артерия стопы выбранной ноги","Задняя большеберцовая артерия выбранной ноги"].map((l,i)=>num("p"+i,l,"мм рт. ст.",i<2?1:0,400))],
+ v=>{const a=Math.max(v.p2,v.p3),b=Math.max(v.p0,v.p1),n=round2(a/b);return result(fmt2(n),"ЛПИ "+sideName(v)+". "+(n<=.90?"Снижен (≤0,90).":n<1?"Пограничный (0,91–0,99).":n<=1.40?"Нормальный диапазон (1,00–1,40).":"Более 1,40: несжимаемые артерии, оцените пальцевое давление."),[fmt(a)+" / "+fmt(b)+" мм рт. ст."])},"Высшее из двух лодыжечных давлений делят на высшее плечевое. Категорию определяют по значению, округлённому до 0,01, как оно записывается в протокол. Ноль для лодыжки допустим только при документированном отсутствии давления.","лпи abi ишемия");
+ranked("ruthacute",limb,"Rutherford · острая ишемия","Жизнеспособность конечности","pad",["I — жизнеспособна: чувствительность и движения сохранены, артериальный и венозный сигналы регистрируются","IIa — пограничная угроза: чувствительность сохранена или снижена в пальцах, пареза нет, артериальный сигнал часто отсутствует, венозный сохранён","IIb — непосредственная угроза: нарушение чувствительности за пределами пальцев, лёгкая или умеренная слабость, артериальный сигнал обычно отсутствует, венозный сохранён","III — необратимые изменения: глубокая анестезия, паралич или ригидность, оба допплеровских сигнала отсутствуют"],"При расхождении признаков требуется клиническая оценка.","разерфорд рутерфорд ратерфорд острая");
+ranked("ruthchronic",limb,"Rutherford · хроническая ишемия","Клинические категории 0–6","pad",["0 — бессимптомное течение","1 — лёгкая перемежающаяся хромота","2 — умеренная перемежающаяся хромота","3 — тяжёлая перемежающаяся хромота","4 — ишемическая боль в покое","5 — малая потеря тканей, незаживающая язва или ограниченная гангрена","6 — обширная потеря тканей с утратой функционально полноценной стопы"],"Клиническое описание. Объективные гемодинамические данные фиксируются дополнительно.","разерфорд рутерфорд ратерфорд хроническая");
+const wifiMatrix=["1123123422342334","1123123423443344","2234334434444444","3344444444444444"];
+add("wifi",limb,"WIfI","Угроза конечности · годовой риск большой ампутации","wifi",[side,
+ choice("w","W · рана",["0 — раны и гангрены нет","1 — небольшая неглубокая язва, гангрены нет","2 — глубокая язва с обнажением сухожилия, сустава или кости, неглубокая язва пятки или гангрена пальцев","3 — обширное поражение переднего/среднего отдела, глубокая пяточная язва либо обширная гангрена"]),
+ choice("i","I · ишемия (пальцевое давление или TcPO₂)",["0 — ≥60 мм рт. ст.","1 — 40–59 мм рт. ст.","2 — 30–39 мм рт. ст.","3 — <30 мм рт. ст."]),
+ choice("f","fI · инфекция стопы",["0 — клинических признаков нет","1 — местная инфекция кожи/подкожных тканей, без системных признаков; эритема при наличии ≤2 см","2 — поражены глубокие структуры или эритема >2 см, системной воспалительной реакции нет","3 — инфекция с признаками системной воспалительной реакции (≥2 критериев SIRS)"])],
+ v=>{const stage=+wifiMatrix[v.w][4*v.i+v.f];return result("Стадия "+stage,"W"+v.w+" I"+v.i+" fI"+v.f+", "+sideName(v)+". Годовой риск большой ампутации: "+["","очень низкий","низкий","умеренный","высокий"][stage]+".")},
+ "Для потенциально сохраняемой конечности при хронической угрозе. Используется непосредственно матрица риска ампутации IVa Mills, а не матрица пользы реваскуляризации. Стадия 5 (несохраняемая стопа) устанавливается клинически.","вайфай вифи диабетическая стопа");
+
+
+references.bifarc=["Bif-ARC · стандартизированные определения","https://eurointervention.pcronline.com/article/definitions-and-standardized-endpoints-for-treatment-of-coronary-bifurcations"];
+references.tfc=["Gibson et al. · TIMI frame count","https://doi.org/10.1161/01.CIR.93.5.879"];
+references.blush=["van ’t Hof et al. · myocardial blush grade","https://doi.org/10.1161/01.CIR.97.23.2302"];
+references.stent=["Определения относительной экспансии · рисунок 1","https://doi.org/10.1016/j.jacc.2024.12.009"];
+references.crus=["Subherwal et al., 2009 · CRUSADE, Circulation 119:1873–82","https://doi.org/10.1161/CIRCULATIONAHA.108.828541"];
+references.hh=["ENLS · Subarachnoid Hemorrhage Protocol","https://www.neurocriticalcare.org/Portals/0/ENLS%205.0/ENLS%206.0/Protocol%20V6_0_Subarachnoid%20Hemorrhage.pdf"];
+add("mi4a",cor,"ИМ типа 4a","Проверка критериев перипроцедурного ИМ","mi",
+ [yes("time","Событие в пределах 48 часов после ЧКВ"),when(choice("baseline","Исходный тропонин",["В пределах нормы","Выше 99-го перцентиля, стабилен (вариация ≤20%) или снижается","Исходный уровень растёт либо исходная динамика неизвестна"]),v=>v.time===1),
+ when(choice("marker","После ЧКВ по отношению к 99-му перцентилю метода",["≤1×","Выше 1×, но <5×","Ровно 5×",">5×"]),v=>v.time===1),
+ when(yes("rise","После ЧКВ прирост тропонина >20% от исходного"),v=>v.time===1&&v.baseline===1),
+ when(yes("q","Новые патологические Q одновременно с повышенным и растущим тропонином"),v=>v.time===1),
+ when(yes("ischemia","Новые ишемические изменения ЭКГ (включая патологический Q), новая утрата жизнеспособности/нарушение локальной сократимости или ангиографическое осложнение с лимитацией кровотока"),v=>v.time===1)],
+ v=>{if(!v.time)return stop("Событие вне установленного 48-часового окна.");if(v.baseline===2)return stop("Для атрибуции необходим разбор исходной динамики тропонина.");if(v.q&&v.marker===0)return stop("Несогласованные данные: указано повышение тропонина при значении в пределах нормы.");
+ if(v.q&&v.marker===1)return result("Критерии выполнены","Исключение для новых патологических Q при повышенном и растущем cTn <5×.");
+ if(v.marker===2&&(v.q||v.ischemia))return stop("Пограничное значение ровно 5×. Сверьте динамику и формулировку определения с экспертом.");
+ const ok=v.marker===3&&(v.baseline===0||v.rise===1)&&(v.ischemia||v.q);return result(ok?"Критерии выполнены":"Критерии не подтверждены","Клиническая ветвь универсального определения ИМ типа 4a, ≤48 ч.")},
+ "Для оценки при жизни. Патологоанатомические критерии, ИМ типа 4b и 4c рассматривают отдельно.","инфаркт осложнение исход","Критерии");
+add("arc2",cor,"ARC-2 · тромбоз стента","Достоверность события и время после ЧКВ","arc",
+ [choice("ev","Документированное событие",["Тромб в стенте, в пределах 5 мм от края или в отходящей из стента боковой ветви по ангиографии","Патологическое подтверждение свежего тромба (аутопсия или материал тромбэктомии)","ИМ с доказанной острой ишемией в бассейне стента, без ангиографического подтверждения и иной явной причины","Необъяснимая смерть","Случайно обнаруженная клинически немая окклюзия"]),
+ when(yes("sign","В пределах 48 ч: острая ишемия в покое по симптомам, новые ишемические изменения ЭКГ или типичная динамика биомаркеров"),v=>v.ev===0),
+ choice("tm","Время относительно вмешательства",["Во время ЧКВ до перевода со стола","После завершения процедуры и до 24 ч включительно",">24 ч – 30 суток",">30 суток – 1 год",">1 года"]),
+ when(yes("stemi","Индексное ЧКВ выполнялось по поводу ИМ с подъёмом ST"),v=>v.ev===3)],
+ v=>{if(v.tm===0)return stop("Интрапроцедурное событие регистрируют отдельно.");const time=["","острый","подострый","поздний","очень поздний"][v.tm];
+ if(v.ev===4||v.ev===0&&!v.sign)return result("Критерии не подтверждены","Для ангиографического подтверждения требуются клинические, ЭКГ- или лабораторные признаки.");
+ if(v.ev===3&&(v.stemi||v.tm>2))return result("Критерии не подтверждены","Необъяснимая смерть в этом контексте сама по себе недостаточна.");
+ return result(v.ev<=1?"Определённый":"Вероятный","Тромбоз стента: "+time+".")}, "Отсчёт начинается после окончания процедуры и перевода со стола. Для ангиографического подтверждения клинические, ЭКГ- или лабораторные признаки должны быть в 48-часовом окне ARC. Учитывайте контекст исходного вмешательства.","арк тромбоз стента исход","Критерии");
+add("crusade",cor,"CRUSADE","ИМ без подъёма ST · крупное госпитальное кровотечение","crus",
+ [sex,hr,bp,num("hct","Исходный гематокрит","%",1,80),num("cl","Клиренс креатинина","мл/мин",.1,500),yes("chf","Признаки сердечной недостаточности при поступлении"),yes("vasc","Ранее ЗПА или инсульт"),yes("dm","Сахарный диабет")],
+ v=>points([["Гематокрит",band(v.hct,[31,34,37,40],[9,7,3,2,0])],["Клиренс",v.cl<=15?39:v.cl<=30?35:v.cl<=60?28:v.cl<=90?17:v.cl<=120?7:0],["ЧСС",band(v.hr,[71,81,91,101,111,121],[0,1,3,6,8,10,11])],["САД",band(v.bp,[91,101,121,181,201],[10,8,5,1,3,5])],["Женский пол",8*v.sex],["СН",7*v.chf],["Сосудистый анамнез",6*v.vasc],["Диабет",6*v.dm]],s=>"Риск: "+(s<=20?"очень низкий":s<=30?"низкий":s<=40?"умеренный":s<=50?"высокий":"очень высокий")+"."),"Исходная популяция — больные ИМбпST.","крусейд кровотечение");
+add("tfc",cor,"TIMI frame count","Скорректированное число кадров · cTFC","tfc",
+ [choice("artery","Артерия",["ПНА","ОА","ПКА"]),num("frames","Число кадров между стандартными ориентирами","кадров",1,1000,true),num("fps","Частота съёмки","кадр/с",1,120)],
+ v=>result(fmt(v.frames*30/v.fps/(v.artery===0?1.7:1),2)+" кадр.","Приведено к 30 кадр/с"+(v.artery===0?", с поправкой на длину ПНА ÷1,7.":".")),
+ "Начало — контраст заполняет просвет, касается обеих стенок и продвигается антеградно. Конец — первое появление в стандартном дистальном ориентире: «вилка» ПНА, наиболее дистальная бифуркация самой длинной ветви ОА или первая ветвь заднебоковой артерии для ПКА.","тими кадры");
+ranked("mbg",cor,"Myocardial blush grade","Миокардиальная перфузия после реперфузии","blush",["0 — контрастирования миокарда нет либо имеется стойкое окрашивание","1 — минимальное контрастирование","2 — умеренное контрастирование, слабее нормальной области сравнения","3 — нормальное контрастирование, сопоставимое с непоражённой областью"],"Визуальная шкала MBG по van ’t Hof.","mbg блаш");
+add("expansion",cor,"Экспансия стента","ВСУЗИ / ОКТ · MSA относительно референса","stent",
+ [num("msa","Минимальная площадь стента","мм²",.01,100),choice("method","Референс просвета",["Среднее проксимальной и дистальной площадей","Дистальная площадь"]),num("dist","Дистальная площадь просвета","мм²",.01,100),when(num("prox","Проксимальная площадь просвета","мм²",.01,100),v=>v.method===0)],
+ v=>{const ref=v.method===0?(v.dist+v.prox)/2:v.dist;return result(fmt(100*v.msa/ref)+"%","Экспансия относительно "+(v.method===0?"средней площади двух референсов.":"дистального референса."),["MSA "+fmt(v.msa,2)+" мм²; референс "+fmt(ref,2)+" мм²"])},
+ "Указывайте подход к выбору референса в протоколе. Значение само по себе не определяет необходимость постдилатации.","ivus oct всузи окт стент постдилатация");
+ranked("barbeau","access","Проба Barbeau","Плетизмография при компрессии лучевой артерии","barbeau",["A — форма пульсовой волны сохраняется","B — амплитуда снижается, волна сохраняется","C — волна исчезает и восстанавливается в течение 2 минут","D — за 2 минуты волна не восстанавливается"],"Результат описывает кривую. AHA не рекомендует использовать рутинную пробу как единственное основание для выбора или отказа от радиального доступа.","барбо барбo радиальный лучевой");
+add("wfns",neuro,"WFNS","Аневризматическое САК · клиническая тяжесть","sah",[num("gcs","Шкала комы Глазго","балл.",3,15,true),yes("motor","Значимый очаговый дефицит (афазия, гемипарез или гемиплегия)")],
+ v=>{if(v.gcs===15&&v.motor)return stop("Сочетание GCS 15 и значимого дефицита не имеет однозначного класса в исходной таблице WFNS.");
+ return result("Степень "+(v.gcs===15?"I":v.gcs>=13?(v.motor?"III":"II"):v.gcs>=7?"IV":"V"),"Аневризматическое субарахноидальное кровоизлияние.")},"Исходная WFNS. Учитывайте влияние седации на оценку GCS.","саk сак тяжесть");
+add("hh",neuro,"Hunt–Hess","Аневризматическое САК · состояние при осмотре","hh",
+ [choice("g","Клиническая картина",["Без симптомов или лёгкая головная боль и небольшая ригидность затылка","Умеренная или сильная боль и ригидность, без очагового дефицита, кроме поражения ЧН","Сонливость, спутанность или лёгкий очаговый дефицит","Сопор, умеренный/тяжёлый гемипарез, возможны признаки децеребрации","Глубокая кома, децеребрация, терминальное состояние"]),yes("up","Тяжёлое сопутствующее системное заболевание или ангиографический вазоспазм")],v=>result("Степень "+["I","II","III","IV","V"][Math.min(4,v.g+v.up)],"Клиническая степень по Hunt–Hess с учётом поправки ENLS."),"","хант хесс хант гесс сак");
+ranked("stanford","aorta","Stanford","Диссекция аорты · отношение к восходящему отделу","pad",["A — восходящая аорта вовлечена","B — восходящая аорта сохранна"],"Классическая бинарная схема. Для изолированного поражения дуги дополнительно используйте TEM.","стэнфорд станфорд расслоение");
+ranked("debakey","aorta","DeBakey","Локализация и распространение диссекции","pad",["I — начинается в восходящей аорте и распространяется на дугу или далее","II — начинается и ограничена восходящей аортой","IIIa — начинается в нисходящей аорте и ограничена грудным отделом","IIIb — начинается в нисходящей аорте и распространяется ниже диафрагмы"],"Для нетипичной анатомии описывайте зону входа и протяжённость отдельно.","дебейки дебэки расслоение");
+const beds=["Коронарные ветви","Супрааортальные ветви","Спинальные, висцеральные или подвздошные ветви"];
+add("tem","aorta","TEM","Диссекция аорты · тип, вход и мальперфузия","pad",[choice("t","Тип по протяжённости",["A — вовлечена восходящая аорта","B — нисходящая аорта, без дуги и восходящего отдела","non-A non-B — вовлечена дуга, восходящий отдел сохранён"]),choice("e","Первичный вход",["E0 — не локализован","E1 — восходящий отдел","E2 — дуга","E3 — нисходящий отдел"]),...beds.map((l,i)=>choice("m"+i,l,["Без мальперфузии","Поражение на визуализации без клинических проявлений","Мальперфузия с клиническими проявлениями"]))],
+ v=>{if((v.t===1&&[1,2].includes(v.e))||(v.t===2&&v.e===1))return stop("Уровень первичного входа противоречит выбранному распространению. Проверьте тип.");const m=beds.flatMap((_,i)=>v["m"+i]?["M"+(i+1)+(v["m"+i]===1?"(−)":"(+)")]:[]);return result(["A","B","non-A non-B"][v.t]+" E"+v.e+" "+(m.join(" ")||"M0"),"TEM · анатомический тип, вход, бассейны мальперфузии.")},"Классификация Sievers, рисунок 29 ESC 2024.","тем расслоение","Классификация");
+
+
+references.zhang=["Zhang et al., 2021 · Circ Cardiovasc Interv 14:e010296","https://doi.org/10.1161/CIRCINTERVENTIONS.120.010296"];
+references.fujino=["Fujino et al., 2018 · ОКТ до ЧКВ","https://pubmed.ncbi.nlm.nih.gov/29400655/"];
+sumTool("ivuscal",cor,"Кальций по ВСУЗИ · Zhang","Кальцинированное коронарное поражение до стентирования","zhang",
+ [["Дуга поверхностного кальция >270° на протяжении >5 мм",1],["Участок поверхностного циркулярного кальция 360°",1],["Кальцинированный узел",1],["Диаметр сосуда в поражении <3,5 мм",1]],s=>"Балльная оценка кальция: "+s+" из 4. "+(s>=2?"≥2: повышенный риск недораскрытия стента; в алгоритме авторов при таком балле рассматривают модификацию кальция.":"<2: высокий риск недораскрытия по этой шкале не выявлен."),"Шкала разработана для тяжело кальцинированных поражений. Балл не является количественной оценкой риска перфорации.","чжан жан кальциноз ivus ротабляция");
+add("octcal",cor,"Кальций по ОКТ · Fujino","Морфология кальция и риск недораскрытия","fujino",
+ [num("arc","Максимальная дуга кальция","°",0,360),num("thick","Максимальная толщина кальция","мм",0,10),num("length","Протяжённость кальция","мм",0,200)],
+ v=>points([["Дуга >180°",2*(v.arc>180)],["Толщина >0,5 мм",+(v.thick>.5)],["Протяжённость >5 мм",+(v.length>5)]],s=>s===4?"4 из 4: профиль с повышенным риском недораскрытия в валидационной когорте.":"Оценка кальция "+s+" из 4."),
+ "Измерения относятся к крупнейшему кальцинированному депозиту целевого поражения.","фуджино кальциноз окт oct");
+
+
+groups.venous="Хронические болезни вен";groups.structural="Структурные вмешательства";groups.embol="Эмболизация и TIPS";
+references.dimer=["AHA/ACC 2026 · диагностика при подозрении на ТЭЛА","https://doi.org/10.1161/CIR.0000000000001415"];
+references.ceap=["Lurie et al., 2020 · CEAP 2020, J Vasc Surg Venous Lymphat Disord 8:342–52","https://doi.org/10.1016/j.jvsv.2019.12.075"];
+references.ctp=["Pugh et al., 1973 · Br J Surg 60:646–49","https://doi.org/10.1002/bjs.1800600817"];
+references.ipss=["IPSS · русскоязычный опросник, приложение Г","https://static.edu.rosminzdrav.ru/fc0001/fdpo/decanat/NMO_MZ/onco_project/cr12-rak_predstatelnoy_zhelezy.pdf#page=120"];
+references.sts=["STS · официальный калькулятор ACSD","https://acsdriskcalcm.research.sts.org/"];
+const dimer=num("dd","D-димер количественный","нг/мл FEU",0,200000);
+add("years",pe,"YEARS","Подозрение на ТЭЛА · порог D-димера","dimer",
+ [yes("ok","Стабильный взрослый пациент, вне беременности и без высокой дотестовой вероятности"),...[
+ yes("dvt","Клинические признаки ТГВ"),yes("hem","Кровохарканье"),yes("likely","ТЭЛА — наиболее вероятный диагноз"),dimer].map(f=>when(f,v=>v.ok===1))],
+ v=>{if(!v.ok)return stop("Этот сценарий выходит за рамки данной формы YEARS.");const n=v.dvt+v.hem+v.likely,threshold=n?500:1000;return result(v.dd<threshold?"Ниже порога":"На уровне порога или выше","Признаков YEARS: "+n+". Порог "+threshold+" нг/мл FEU. "+(v.dd<threshold?"В рамках алгоритма критерий исключения выполнен.":"Исключить ТЭЛА этим алгоритмом нельзя."))},
+ "Вводите исключительно нг/мл FEU (численно равны мкг/л FEU). Версия для небеременных.","ди димер йирс");
+add("agedimer",pe,"Возрастной порог D-димера","Невысокая дотестовая вероятность ТЭЛА","dimer",
+ [yes("ok","Стабильный взрослый пациент с низкой или промежуточной дотестовой вероятностью, вне беременности"),when(age,v=>v.ok===1),when(dimer,v=>v.ok===1)],
+ v=>{if(!v.ok)return stop("Условия применения возрастного порога не подтверждены.");const t=Math.max(500,v.age*10);return result(t+" нг/мл FEU",v.dd<t?"Полученный D-димер ниже порога исключения по данному алгоритму.":"Порог достигнут или превышен; этим правилом исключить ТЭЛА нельзя.")},"Для количественного высокочувствительного теста с обычным порогом 500 нг/мл FEU. Результат в DDU вводить нельзя.","дд д димер fe u");
+ranked("fontaine",limb,"Fontaine","Симптомы хронической ишемии конечности","pad",["I — симптомы отсутствуют","IIa — хромота при ходьбе более 200 м","IIb — хромота при ходьбе менее 200 м","III — ишемическая боль в покое","IV — язва или гангрена"],"При дистанции около 200 м фиксируйте фактическую дистанцию и условия пробы.","фонтейн фонтан");
+add("tbi",limb,"Пальце-плечевой индекс","ППИ для выбранной конечности","pad",[side,num("toe","Систолическое давление на пальце стопы","мм рт. ст.",0,350),num("right","Давление на правой плечевой артерии","мм рт. ст.",1,400),num("left","Давление на левой плечевой артерии","мм рт. ст.",1,400)],
+ v=>{const n=round2(v.toe/Math.max(v.right,v.left));return result(fmt2(n),"ППИ "+sideName(v)+". "+(n<=.70?"≤0,70 — патологическое значение, признак заболевания артерий нижних конечностей.":"Выше 0,70."),["Пальцевое давление "+fmt(v.toe)+" мм рт. ст.; высшее плечевое "+fmt(Math.max(v.left,v.right))+" мм рт. ст."])},"Подходит при несжимаемых артериях голени. Значение округляется до 0,01; патологический порог ≤0,70.","tbi ппи");
+const ceapLabels=["C0 — видимых и пальпируемых признаков нет","C1 — телеангиэктазии или ретикулярные вены","C2 — варикозные вены","C2r — рецидив варикоза","C3 — отёк","C4a — гиперпигментация или экзема","C4b — липодерматосклероз или белая атрофия","C4c — corona phlebectatica","C5 — зажившая венозная язва","C6 — активная венозная язва","C6r — рецидивная активная язва"];
+add("ceap","venous","CEAP · клинический класс","Хроническое заболевание вен · компонент C","ceap",[side,choice("grade","Наиболее выраженный признак",ceapLabels),yes("sym","Симптомы, связанные с венозной дисфункцией")],v=>result(ceapLabels[v.grade].split(" ")[0]+(v.sym?"S":"A"),"Клинический класс "+sideName(v)+". "+ceapLabels[v.grade].split(" — ")[1]+"."),"Базовый клинический компонент CEAP 2020. Этиология, анатомия и патофизиология описываются отдельно.","сеап вены","Классификация");
+add("sts","structural","STS-PROM","Операционный риск · выбор модели хирургической операции","sts",[],null,"Официальная модель STS для кардиохирургического вмешательства, в том числе SAVR. При обсуждении TAVI оценивает риск хирургической альтернативы. Для доступа к авторской версии нужен интернет.","ставр тави tavi клапан аортальный","Онлайн");
+add("child","embol","Child–Pugh","Цирроз печени · оценка функции перед вмешательством","ctp",[choice("asc","Асцит",["Нет","Небольшой, контролируемый","Умеренный или выраженный, плохо контролируется"]),choice("enc","Печёночная энцефалопатия",["Нет","Степень I–II","Степень III–IV"]),num("alb","Альбумин","г/л",1,100),choice("bu","Единицы билирубина",["мкмоль/л","мг/дл"]),when(num("bilu","Общий билирубин","мкмоль/л",0.1,2000),v=>v.bu===0),when(num("bilm","Общий билирубин","мг/дл",0.01,120),v=>v.bu===1),num("inr","МНО","",.1,30)],
+ v=>points([["Асцит",v.asc+1],["Энцефалопатия",v.enc+1],["Альбумин",v.alb>35?1:v.alb>=28?2:3],["Билирубин",v.bu===0?(v.bilu<34?1:v.bilu<=51?2:3):(v.bilm<2?1:v.bilm<=3?2:3)],["МНО",v.inr<1.7?1:v.inr<=2.3?2:3]],s=>"Класс "+(s<=6?"A":s<=9?"B":"C")+"."),
+ "Вариант с МНО. Пороги билирубина: <34, 34–51, >51 мкмоль/л (<2, 2–3, >3 мг/дл). Холестатические варианты шкалы имеют иные пороги. Не является самостоятельным критерием допуска к TIPS.","чайлд пью типс печень");
+const ipssItems=["Неполное опорожнение","Учащённое мочеиспускание","Прерывистая струя","Ургентность","Слабая струя","Натуживание","Никтурия"];
+add("ipss","embol","IPSS и QoL","Симптомы до и после эмболизации артерий простаты","ipss",[...ipssItems.map((l,i)=>num("i"+i,l,"балл.",0,5,true)),num("qol","Качество жизни из отдельного вопроса","балл.",0,6,true)],
+ v=>{const s=ipssItems.reduce((sum,_,i)=>sum+v["i"+i],0);return result(s+" / 35",(s<=7?"Лёгкие":s<=19?"Умеренные":"Выраженные")+" симптомы. QoL "+v.qol+" / 6.")},"Внесите готовые баллы из заполненного пациентом IPSS за последний месяц. Балл QoL выводится отдельно.","ипсс эап дгпж");
+
+
+references.syntaxrules=["SYNTAX · авторские определения и контрольные случаи","https://officialsyntaxscore.com/index.php/tutorial/definitions"];
+const segmentData={
+ "1":[1,0,"ПКА, проксимальная"],"2":[1,0,"ПКА, средняя"],"3":[1,0,"ПКА, дистальная"],"4":[1,null,"ЗМЖВ из ПКА"],
+ "5":[5,6,"Ствол ЛКА"],"6":[3.5,3.5,"ПНА, проксимальная"],"7":[2.5,2.5,"ПНА, средняя"],"8":[1,1,"ПНА, апикальная"],
+ "9":[1,1,"Первая диагональная"],"9a":[1,1,"Дополнительная первая диагональная"],"10":[.5,.5,"Вторая диагональная"],"10a":[.5,.5,"Дополнительная вторая диагональная"],
+ "11":[1.5,2.5,"ОА, проксимальная"],"12":[1,1,"Промежуточная ветвь"],"12a":[1,1,"Первая ветвь тупого края"],"12b":[1,1,"Дополнительная ветвь тупого края"],
+ "13":[.5,1.5,"ОА, дистальная"],"14":[.5,1,"Левая заднебоковая"],"14a":[.5,1,"Левая заднебоковая a"],"14b":[.5,1,"Левая заднебоковая b"],
+ "15":[null,1,"ЗМЖВ из ОА"],"16":[.5,null,"Заднебоковая из ПКА"],"16a":[.5,null,"Правая заднебоковая a"],"16b":[.5,null,"Правая заднебоковая b"],"16c":[.5,null,"Правая заднебоковая c"]};
+const synFields=[choice("dom","Тип коронарного кровоснабжения",["Правый","Левый"]),num("count","Число отдельных значимых поражений","",0,12,true)];
+function parseSegments(text,allowNone){const str=String(text).trim().toLowerCase();if(allowNone&&str==="0")return [];const ids=str.replace(/[а]/g,"a").replace(/[бв]/g,"b").replace(/[с]/g,"c").split(/[;,\s]+/);if(ids.some(s=>!Object.hasOwn(segmentData,s))||new Set(ids).size!==ids.length)return null;return ids}
+function segmentField(key,label,allowNone=false){return {key,label,allowNone,type:"segments"}}
+const branchNames=["Нет","Бифуркация","Трифуркация"];
+const medinas=["1,0,0","0,1,0","1,1,0","1,1,1","0,0,1","1,0,1","0,1,1"];
+for(let n=1;n<=12;n++){
+ const k="l"+n+"_";const shown=v=>v.count>=n&&v.dom!==undefined;
+ const occluded=v=>v[k+"occ"]===1;
+ const branchPossible=v=>v[k+"occ"]===0||(occluded(v)&&v[k+"side"]>=2);
+ const fields=[
+ [segmentField(k+"seg","Поражение "+n+" · номера сегментов (через пробел)"),()=>true],
+ [choice(k+"occ","Стеноз или окклюзия",["Стеноз 50–99%","Полная окклюзия · TIMI 0"]),()=>true],
+ [yes(k+"old","Давность окклюзии >3 месяцев или неизвестна"),occluded],
+ [yes(k+"blunt","Тупая культя"),occluded],[yes(k+"bridge","Мостовидные коллатерали"),occluded],
+ [num(k+"hidden","Невизуализируемые сегменты между началом окклюзии и первым видимым дистальным сегментом","сегм.",0,20,true),occluded],
+ [choice(k+"side","Боковая ветвь у места окклюзии",["Нет","Только <1,5 мм","Только ≥1,5 мм","Есть ветви обоих калибров"]),occluded],
+ [choice(k+"branch","Поражение в пределах учитываемого ветвления",branchNames),branchPossible],
+ [choice(k+"medina","Бифуркация · Medina",medinas),v=>branchPossible(v)&&v[k+"branch"]===1],
+ [yes(k+"angle","Угол между дистальной основной и боковой ветвями <70°"),v=>branchPossible(v)&&v[k+"branch"]===1],
+ [choice(k+"tri","Число поражённых сегментов трифуркации",["Один","Два","Три","Четыре"]),v=>branchPossible(v)&&v[k+"branch"]===2],
+ [yes(k+"ost","Аортоустьевое поражение в пределах 3 мм от устья"),()=>true],
+ [yes(k+"tort","Выраженная извитость проксимальнее поражения"),()=>true],
+ [yes(k+"long","Длина поражения >20 мм"),()=>true],
+ [yes(k+"cal","Тяжёлый ангиографический кальциноз"),()=>true],
+ [yes(k+"throm","Ангиографический тромб"),()=>true]];
+ fields.forEach(([f,cond])=>synFields.push(when(f,v=>shown(v)&&cond(v))));
+}
+synFields.push(when(segmentField("diff","Диффузное поражение · уникальные номера сегментов (0, если нет)",true),v=>v.count>0&&v.dom!==undefined));
+const bifSites=[["5","6","11"],["6","7","9"],["7","8","10"],["11","13","12a"],["13","14","14a"],["3","4","16"],["13","14","15"]];
+const triSites=[["3","4","16","16a"],["5","6","11","12"],["11","12a","12b","13"],["6","7","9","9a"],["7","8","10","10a"]];
+function territory(id){return id==="5"?"LM":(+parseInt(id)<=4||id.startsWith("16"))?"RCA":parseInt(id)<=10?"LAD":"LCX"}
+function syntaxScore(v){
+ const steps=[],occludedBeds=new Set(),targetBeds=new Set();let total=0;
+ for(let n=1;n<=v.count;n++){
+  const k="l"+n+"_",ids=parseSegments(v[k+"seg"],false),occ=v[k+"occ"]===1;
+  const fail=text=>stop("Поражение "+n+". "+text);
+  if(!ids||ids.some(id=>segmentData[id][v.dom]===null))return fail("Проверьте номера сегментов для выбранного типа кровоснабжения.");
+  const territories=new Set(ids.map(territory));
+  if(territories.has("RCA")&&territories.size>1)return fail("Поражения правой и левой коронарных артерий внесите раздельно.");
+  if(occ&&ids.length!==1)return fail("Для окклюзии укажите только сегмент её начала. Невидимые сегменты учитываются отдельно.");
+  if(v[k+"ost"]&&!ids.some(id=>["1","5","6","11"].includes(id)))return fail("Аортоустьевое поражение возможно в 1, 5, а при раздельных устьях ЛКА — в 6 или 11.");
+  const branching=v[k+"branch"]||0;
+  if(occ&&v[k+"side"]>=2&&!branching)return fail("При боковой ветви ≥1,5 мм уточните тип ветвления в месте окклюзии.");
+  if(!occ&&branching===1){
+    const affected=medinas[v[k+"medina"]].split(",").filter(value=>value==="1").length;
+    if(affected>ids.length)return fail("Укажите номера всех поражённых сегментов по Medina.");
+  }
+  if(branching){const sites=(branching===1?bifSites:triSites).filter(site=>site.every(id=>segmentData[id][v.dom]!==null));if(!sites.some(site=>site.some(x=>ids.includes(x))))return fail("Выбранные сегменты не включают поддерживаемое ветвление SYNTAX.");
+   if(branching===2&&!occ&&!sites.some(site=>site.filter(x=>ids.includes(x)).length>=v[k+"tri"]+1))return fail("Для трифуркации проверьте число непосредственно поражённых сегментов и их номера.")}
+  ids.forEach(id=>targetBeds.add(territory(id)));if(occ)occludedBeds.add(territory(ids[0]));
+  const base=ids.reduce((sum,id)=>sum+segmentData[id][v.dom],0)*(occ?5:2);
+  const items=[["сегменты "+ids.join(", "),base]];
+  if(occ)items.push(["давность",v[k+"old"]],["тупая культя",v[k+"blunt"]],["коллатерали",v[k+"bridge"]],["невидимые сегменты",v[k+"hidden"]],["боковая ветвь",Number([1,3].includes(v[k+"side"]))]);
+  if(branching===1)items.push(["Medina",v[k+"medina"]<3?1:2],["угол",v[k+"angle"]]);
+  if(branching===2)items.push(["трифуркация",3+v[k+"tri"]]);
+  items.push(["устье",v[k+"ost"]],["извитость",2*v[k+"tort"]],["длина",v[k+"long"]],["кальций",2*v[k+"cal"]],["тромб",v[k+"throm"]]);
+  const subtotal=items.reduce((sum,item)=>sum+item[1],0);total+=subtotal;
+  steps.push("Поражение "+n+" — "+fmt(subtotal)+" ("+items.filter((x,i)=>i===0||x[1]).map(([l,s])=>l+" "+fmt(s)).join("; ")+")");
+ }
+ const diffuse=v.count?parseSegments(v.diff,true):[];
+ if(!diffuse||diffuse.some(id=>segmentData[id][v.dom]===null||occludedBeds.has(territory(id))||(!targetBeds.has(territory(id))&&!(targetBeds.has("LM")&&["LAD","LCX"].includes(territory(id))))))return stop("Проверьте сегменты диффузного поражения: учитывается территория оцениваемого поражения, кроме сосуда с полной окклюзией.");
+ total+=diffuse.length;if(diffuse.length)steps.push("Диффузные сегменты "+diffuse.join(", ")+" +"+diffuse.length);
+ return result(fmt(total)+" балл.",(v.dom?"Левый":"Правый")+" тип. Поражений: "+v.count+". Анатомический SYNTAX I.",steps);
+}
+add("syntax",cor,"SYNTAX I","Анатомическая сложность коронарного поражения","syntaxrules",synFields,syntaxScore,
+ "Для нативных артерий до вмешательства: стеноз ≥50%, диаметр сосуда ≥1,5 мм. Серийные стенозы на расстоянии <3 референсных диаметров объединяют. При окклюзии вводят сегмент её начала; дистальные стенозы за окклюзией не оценивают. Диффузное поражение: диаметр ≤2 мм на ≥75% протяжённости сегмента, каждый сегмент учитывают один раз. Для атипичной анатомии сопоставьте результат с официальным калькулятором.","синтакс ангиография коронарография");
+
+const AngioCalc={VERSION,BUILD_DATE,catalog,groups,references,evaluate,readValue,active,fmt,parseSegments,segmentData};
+if(typeof module!=="undefined"&&module.exports)module.exports=AngioCalc;
+</script><script>"use strict";
+// Original teaching diagrams. The atlas reads normalized answers, never writes them.
+const atlas = (() => {
+ const ink="#183e50", teal="#007368", blue="#295ab5", rust="#ae421e", paper="#f2f7f8", gold="#ffb965", light="#b5e5e0";
+ const path=(d,c,w=2,dash="")=>'<path d="'+d+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round" fill="none"'+(dash?' stroke-dasharray="'+dash+'"':'')+'/>';
+ const shape=(d,c)=>'<path d="'+d+'" fill="'+c+'"/>';
+ const dot=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>';
+ const label=(x,y,s,c=ink,z=13,align="middle")=>'<text x="'+x+'" y="'+y+'" text-anchor="'+align+'" fill="'+c+'" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold" font-size="'+z+'">'+s+'</text>';
+ const group=(s,content)=>'<g transform="'+s+'">'+content+'</g>';
+ const svg=(content,h=150,w=240)=>'<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" viewBox="0 0 '+w+' '+h+'"><rect width="'+w+'" height="'+h+'" rx="10" fill="'+paper+'"/>'+content+'</svg>';
+ const dim=(x,y,x2,y2,c=rust)=>{const a=Math.atan2(y2-y,x2-x),l=Math.hypot(y2-y,x2-x);return group('translate('+x+' '+y+') rotate('+(a*180/Math.PI)+')',path('M0 0 H'+l+' M0 -5 V5 M'+l+' -5 V5',c,2))};
+ const plate=(title,tag,pic,body,key="",value=-1)=>({title,tag,pic,body,key,value});
+ const entries={};
+ const addSet=(id,title,legend,plates)=>entries[id]={title,legend,plates};
+ const typeSet=(id,title,legend,draw,items,key="grade")=>addSet(id,title,legend,items.map(([name,tag,body,code],i)=>plate(name,tag,draw(code??i),body,key,i)));
+ // Aortic arch, viewed from the front. Same vessel and diaphragm for every type.
+ function aorta(k){
+   const trunk="M70 115 C70 99 65 74 75 58 C89 35 132 32 149 53 C160 66 158 89 158 106 L158 185";
+   const branches=["M88 51 L81 24 L64 15 M81 24 L86 9","M111 43 L110 10","M134 47 Q134 28 150 16","M158 177 Q156 190 139 201 M158 177 Q162 190 178 201"];
+   let s=path("M14 144 Q56 125 107 141 T215 142","#68848a",1.5,"5 4")+label(59,157,"Диафрагма","#49656c",11);
+   for(const [color,width] of [["#aa5253",14],["#f0a29b",10]]){
+     s+=branches.map((b,i)=>path(b,color,width+(i===3?4:0))).join("");
+   }
+   s+=path(trunk,"#aa5253",33)+dot(70,113,18,"#aa5253")+path(trunk,"#fab1a6",29)+dot(70,113,16,"#fab1a6");
+   s+=path("M73 109 Q78 104 82 110 M58 110 Q63 104 68 109","#b74e51",2);
+   const arch="M61 103 C59 71 60 49 90 38 C118 28 152 33 162 56 Q167 66 166 87";
+   const lines={I:arch+" L166 174",II:"M61 103 C59 78 60 64 71 51",IIIa:"M166 69 L166 127",IIIb:"M166 69 L166 174",arch:"M92 37 C121 28 152 33 162 56 Q167 66 166 87 L166 125"};
+   if(lines[k])s+=path(lines[k],"#fff",14)+path(lines[k],blue,11);
+   if(k==="zones"){
+    for(const [x,y,tx,ty,n] of [[68,84,29,84,1],[113,41,108,90,2],[158,100,206,100,3]]){
+     s+=path("M"+x+" "+y+" L"+tx+" "+ty,ink,1.5)+dot(x,y,7,"#fff")+dot(x,y,5,blue)+dot(tx,ty,16,ink)+label(tx,ty+4,"E"+n,"white",13);
+    }
+   }
+   return svg(s,216,230);
+ }
+ const acol="Синим показана протяжённость ложного просвета. Пунктир обозначает диафрагму. На схемах показаны типичные варианты.";
+ typeSet("stanford","Stanford · восходящая аорта",acol,aorta,[
+ ["Тип A","Восходящий отдел вовлечён","Восходящая аорта вовлечена при любой локализации первичного входа. На примере расслоение продолжается за дугу.","I"],
+ ["Тип B","Восходящий отдел сохранён","Показан пример с началом дистальнее левой подключичной артерии. При вовлечении дуги без восходящей аорты уточните тип по TEM.","IIIb"]]);
+ typeSet("debakey","DeBakey · начало и границы расслоения",acol,aorta,[
+ ["I","От восходящей аорты до дуги или дальше","Начало в восходящей аорте. В этом примере расслоение продолжается и ниже диафрагмы.","I"],
+ ["II","Только восходящая аорта","Расслоение начинается и заканчивается в восходящем отделе. На дугу не распространяется.","II"],
+ ["IIIa","Нисходящая грудная аорта","Начало дистальнее левой подключичной артерии. Расслоение остаётся выше диафрагмы.","IIIa"],
+ ["IIIb","С переходом на брюшную аорту","Начало в нисходящем грудном отделе. Расслоение пересекает уровень диафрагмы.","IIIb"]]);
+ typeSet("tem","TEM · распространение и первичный вход","Синяя полоса показывает протяжённость расслоения (T). Точки на последней схеме обозначают возможные зоны входа (E). Мальперфузию (M) оценивают отдельно.",aorta,[
+ ["A","Затронута восходящая аорта","Тип T определяют по вовлечённым отделам. По протяжённости расслоения нельзя установить зону входа.","I"],
+ ["B","Дуга и восходящий отдел сохранены","Расслоение ограничено нисходящей аортой и может распространяться ниже диафрагмы.","IIIb"],
+ ["non-A non-B","Дуга без восходящей аорты","Возможно продолжение расслоения в нисходящую аорту. Восходящий отдел не вовлечён.","arch"],
+ ["Зоны E1–E3","Локализация первичного входа","E1 — восходящая аорта, E2 — дуга, E3 — нисходящая аорта. Если вход не локализован, указывают E0. Показаны альтернативные позиции одного входа.","zones"]],"t");
+ entries.tem.plates[3].key="";
+ // Coronary contrast silhouettes. Pale dotted line = course without contrast.
+ function angio(k){
+   const base="M12 61 C75 61 136 50 226 52", early="M12 61 Q48 61 89 58", side="M38 61 Q54 45 58 22",distal="M178 53 Q191 63 210 73";
+   let s=path(base,"#a8bfc7",2,"4 5")+path(side,ink,6);
+   const dead=k==="F"||k==="s4";
+   if(!dead)s+=path(distal,ink,k==="s2b"?2:5);
+   const gap=(x,y)=>path("M"+x+" "+(y-28)+" v14",rust,2)+shape("M"+(x-5)+" "+(y-17)+" h10 l-5 8Z",rust);
+   if(k[0]==="s"&&k!=="s1"){
+     const sten={
+       s2a:"C83 51 84 54 100 53 Q126 52 156 51 C174 50 174 45 187 45 L228 47 V57 L187 59 C177 59 176 54 158 55 L99 58 C86 59 84 66 70 67",
+       s2b:"C84 51 88 54 101 53 Q161 49 228 51 V54 Q158 54 101 58 C87 59 84 66 70 67",
+       s3:"Q93 50 104 50 C119 50 114 55 126 54 C137 53 131 48 146 47 Q187 44 228 47 V57 Q180 57 147 61 C137 61 135 57 126 58 C116 58 120 64 105 65 L70 67",
+       s4:"Q103 49 132 49 L146 54 L134 60 L70 67"};
+     s+=shape("M11 51 Q42 52 70 51 "+sten[k]+" L11 71Z",ink);
+     s+=gap(k==="s4"?145:125,55);
+   }else if(dead){
+     s+=path(early,ink,20)+shape("M87 48 L116 46 L121 51 L114 56 L117 65 L87 68Z",ink)+path("M86 56 Q101 49 118 55",paper,3)+gap(119,56);
+   }else{
+     s+=path(base,ink,21);
+     if(k==="A")s+=shape("M103 49 Q115 51 127 54 Q114 56 103 49",paper)+gap(115,49);
+     if(k==="B"||k==="s1")s+=path("M78 56 Q91 40 122 42 T166 53",ink,11)+path("M77 57 C100 36 141 41 166 53",paper,3.8)+gap(118,43);
+     if(k==="C")s+=shape("M96 48 Q97 23 122 31 Q149 39 150 51 L117 54 L100 49Z",blue)+path("M99 48 Q115 42 147 45",paper,2)+gap(122,31);
+     if(k==="D")s+=path("M70 66 C89 65 89 47 103 48 S117 66 134 63 S148 44 168 44",paper,4)+gap(128,57);
+     if(k==="E")s+=shape("M100 54 Q116 46 134 53 Q145 62 126 61 Q112 64 100 54",paper)+gap(120,54);
+   }
+   if(k==="s2a"||k==="s2b")s+=dim(91,80,k==="s2a"?171:227,80);
+   return svg(s,102);
+ }
+ const cleg="Контраст движется слева направо. Стрелка указывает на основной признак. Пунктир за обрывом показывает предполагаемый ход сосуда.";
+ typeSet("nhlbi","NHLBI · диссекция после ЧКВ",cleg,angio,[
+ ["A","Небольшое просветление","Небольшой участок просветления внутри контрастированного просвета. Стойкой задержки контраста нет.","A"],
+ ["B","Двойной контур","Параллельные ходы контраста разделены светлой линией. После вымывания значимого депо нет.","B"],
+ ["C","Стойкое депо за контуром","Синим выделен контраст вне обычного контура сосуда. Сохранение депо оценивают на поздних кадрах.","C"],
+ ["D","Спиральный дефект","Извитая светлая полоса меняет положение относительно стенок по ходу сосуда.","D"],
+ ["E","Дефект наполнения","Новый стойкий дефект внутри просвета. Контраст обтекает его с двух сторон.","E"],
+ ["F","Нарушение кровотока","Диссекция с замедлением антеградного кровотока или полной окклюзией. На схеме показан вариант с окклюзией.","F"]]);
+ typeSet("saw","SCAD · ангиографические варианты",cleg,angio,[
+ ["Тип 1","Несколько просветов","Разделение контрастированного столба на несколько ходов. Возможна задержка контраста в стенке.","s1"],
+ ["Тип 2A","Калибр восстанавливается","За протяжённым диффузным сужением вновь виден сегмент обычного диаметра. Скобка показывает зону сужения.","s2a"],
+ ["Тип 2B","Сужение до конца сосуда","Протяжённое сужение продолжается до дистального конца артерии без восстановления калибра.","s2b"],
+ ["Тип 3","Фокальное сужение","Короткий стеноз имитирует атеросклероз. Одной ангиографической картины недостаточно для подтверждения SCAD.","s3"],
+ ["Тип 4 · ESC","Окклюзионный вариант","Полный обрыв контрастирования. Сам по себе не доказывает SCAD. Это дополнение ESC к исходным типам Saw.","s4"]]);
+
+ function ellis(i){
+   let s=path("M14 79 C66 79 172 70 226 76",ink,18)+path("M48 77 Q67 102 87 107",ink,5);
+   if(!i)s+=shape("M97 71 Q112 36 130 69Z",ink);
+   if(i===1){
+     for(const [x,y,r] of [[106,52,18],[124,41,20],[145,44,13],[140,28,12],[113,25,11],[97,36,13],[131,58,14]])s+='<g opacity=".23">'+dot(x,y,r,blue)+'</g>';
+   }
+   if(i>=2){
+     if(i===3)s+=shape("M122 39 Q142 -4 200 16 C233 29 212 64 170 57 Q136 55 122 39","#c8dfed")+path("M122 39 Q142 -4 200 16 C233 29 212 64 170 57 Q136 55 122 39","#538597",2);
+     s+=path("M103 69 Q118 38 151 34",blue,7);
+     for(const [x,y] of [[172,30],[182,39],[166,42],[159,24],[157,38]])s+='<g opacity=".46">'+dot(x,y,6,blue)+'</g>';
+   }
+   return svg(s,120);
+ }
+ typeSet("ellis","Ellis · выход контраста","Тёмный контур обозначает коронарную артерию. Синим показано распространение контраста за её пределы.",ellis,[
+ ["I","Кратер","Локальное выпячивание за обычный контур сосуда без свободной экстравазации."],
+ ["II","Пропитывание тканей","Диффузное окрашивание миокарда или перикарда. Отчётливой струи нет."],
+ ["III","Струйная экстравазация","Контраст выходит через явный дефект стенки за пределы сосуда в виде струи."],
+ ["III CS","Сброс в полость","Струя заполняет анатомическую полость, например камеру сердца. Показан её условный контур."]]);
+ function bif(p,d,b,mode=0){
+   const axis="M16 103 H224",branch="M99 103 L190 12", base=path(axis,ink,33)+path(branch,ink,24)+path(axis,light,29)+path(branch,light,20);
+   const plaques=(x,w,h,t)=>group("translate("+x+" 0) scale("+w+" 1)",[1,-1].map(a=>group("scale(1 "+a+")",shape("M0 "+(-h)+" Q0.18 "+(-h)+" 0.30 "+(-t)+" H0.70 Q0.84 "+(-h)+" 1 "+(-h)+" Z",gold)+path("M0 "+(-h)+" Q0.18 "+(-h)+" 0.30 "+(-t)+" H0.70 Q0.84 "+(-h)+" 1 "+(-h),rust,0.035))).join(""));
+   let s=base+group("translate(0 103)",(p?plaques(35,58,14.5,5):"")+(d?plaques(108,60,14.5,5):""))+group("translate(99 103) rotate(-45)",b?plaques(21,76,10,b===2?1:3):"");
+   if(mode===0){
+     for(const [x,y,n] of [[60,137,1],[158,137,2],[178,69,3]])s+=dot(x,y,11,ink)+label(x,y+4,n,"white",12);
+   }else if(mode===1){
+     s+=dim(98,73,152,19)+label(71,38,"≥10 мм",rust,14);
+     s+=label(200,62,"БВ",ink)+label(191,139,"ОВ",ink);
+   }else{
+     s+=path("M99 103 H228 M99 103 L190 12",teal,1.8,"4 4")+path("M173 103 A74 74 0 0 0 151.33 50.67",rust,3)+label(190,72,"α",rust,18)+label(210,139,"ОВ")+label(215,22,"БВ");
+   }
+   return svg(s,156);
+ }
+ addSet("definition","DEFINITION · размеры и угол","ОВ — основная ветвь, БВ — боковая ветвь. Оранжевым выделена зона поражения. Для сложной бифуркации нужны большой и как минимум два малых критерия.",[
+   plate("Дистальный ствол ЛКА","Поражение БВ ≥10 мм и стеноз ≥70%",bif(0,1,1,1),"Скобка показывает длину поражения боковой ветви вдоль её оси. Большой критерий требует одновременно длины ≥10 мм и стеноза по диаметру ≥70%.","lm",0),
+   plate("Вне ствола ЛКА","Поражение БВ ≥10 мм и стеноз ≥90%",bif(0,1,2,1),"Длина поражения боковой ветви должна быть ≥10 мм. Вне ствола ЛКА порог стеноза по диаметру выше и составляет ≥90%.","lm",1),
+   plate("Дистальный угол","Малый критерий при <45° или >70°",bif(0,0,0,2),"Угол между осями дистального сегмента основной ветви и боковой ветви. На рисунке 45°. Ровно 45° и ровно 70° в малый критерий не входят.")]);
+ const mv=svg(path("M18 86 H222",ink,42)+path("M18 86 H222",light,38)+shape("M74 67 H192 Q165 82 143 80 H111 Q96 80 74 67 M74 105 H192 Q165 90 140 92 H111 Q96 92 74 105",gold)+dim(74,49,192,49)+label(133,34,"L ≥25 мм",rust)+dim(39,67,39,105)+label(62,129,"D &lt;2,5 мм",rust),156);
+ entries.definition.plates.push(plate("Основная ветвь","Два малых критерия",mv,"L — длина поражения основной ветви ≥25 мм. D — референсный диаметр основной ветви <2,5 мм. Признаки учитываются отдельно. Оставшиеся малые критерии перечислены в форме."));
+ const flap=svg(dot(115,106,82,"#aa5253")+dot(115,106,77,"#fab1a6")+shape("M115 29 A77 77 0 0 1 115 183 Q56 106 115 29",blue)+path("M115 29 Q56 106 115 183","white",5)+label(61,112,"ИП",ink,15)+label(137,112,"ЛП","white",15)+path("M89 84 L54 17 H28",ink,1.5)+dot(89,84,3.8,ink)+label(114,17,"Лоскут",ink,12),216,230);
+ entries.stanford.plates.push(plate("Поперечный срез","Два просвета",flap,"ИП — истинный просвет, ЛП — ложный. Их разделяет отслоившийся лоскут стенки аорты. Показан один из вариантов формы. По размеру просветов нельзя надёжно определить, какой из них истинный."));
+ const medText="1 — проксимальный сегмент основной ветви, 2 — дистальный, 3 — боковая ветвь. В коде единица означает стеноз ≥50%, ноль — менее 50%.";
+ const medPic=(p,d,s)=>plate([p,d,s].join(","),s&&(p||d)?"Истинная бифуркация":"Неистинная бифуркация",bif(p,d,s),"Стеноз ≥50% в следующих сегментах — "+[p?"основная ветвь проксимальнее бифуркации":"",d?"основная ветвь дистальнее бифуркации":"",s?"боковая ветвь":""].filter(Boolean).join(", ")+".","med",100*p+10*d+s);
+ addSet("medina","Medina · порядок трёх цифр",medText,[[1,1,1],[1,0,1],[0,1,1],[1,1,0],[1,0,0],[0,1,0],[0,0,1]].map(a=>medPic(...a)));
+ function carotid(i){
+   let s=path("M28 69 H51 Q65 69 84 100 L104 127",ink,22)+path("M28 69 H51 Q65 69 84 100 L104 127",light,18);
+   s+=path("M96 111 L119 114",ink,6)+path("M86 110 L119 114",light,3);
+   s+=shape("M10 46 H56 Q76 28 102 31 C125 33 137 42 160 42 H231 V82 H160 C138 82 115 87 95 89 Q68 91 56 92 H10Z",light)+path("M10 46 H56 Q76 28 102 31 C125 33 137 42 160 42 H231 M231 82 H160 C138 82 115 87 95 89 L88 89 M57 92 H10",ink,2);
+   if(i===0){
+     s+=shape("M56 47 Q76 29 102 32 C125 34 137 43 160 43 C134 43 118 56 102 56 Q78 56 56 47 M67 90 Q87 90 101 87 Q132 83 152 81 C132 81 119 68 102 68 Q83 68 67 90",gold);
+     s+=dim(102,56,102,68)+dim(188,42,188,82)+label(102,23,"A",rust,15)+label(188,29,"B",rust,15)+label(204,103,"ВСА")+label(143,123,"НСА");
+   }else{
+     s+=shape("M56 47 Q76 29 102 32 C125 34 137 43 160 43 H232 V81 H160 C138 81 115 86 95 88 L67 90 Q87 61 102 61 Q89 60 56 47",gold);
+     if(i===1)s+=shape("M58 50 Q92 60 102 60 C133 60 138 55 167 55 H232 V69 H161 Q130 63 102 63 Q84 63 66 86",light);
+     s+=label(184,25,i===1?"Узкая ВСА":"Окклюзия",rust,13);
+     if(i===1)s+=dim(187,55,187,69);
+     else s+=path("M115 53 l17 17 M115 70 l17 -17",rust,3);
+   }
+   return svg(s+path("M58 84 L80 99",light,15)+path("M57 92 Q64 92 75 108 M89 89 Q87 90 94 98",ink,2),144);
+ }
+ typeSet("nascet","NASCET · выбор референса","Кровоток слева направо. Голубым показан просвет, оранжевым — участок без заполнения. Верхняя ветвь — внутренняя сонная артерия.",carotid,[
+ ["Обычный стеноз","A — минимум, B — референс","A измеряют поперёк самого узкого просвета, B — дистальнее луковицы, где стенки ВСА параллельны. Пример при A = 1,2 мм и B = 4 мм даёт (1 − A/B) × 100% = 70%."],
+ ["Субокклюзия","Дистальная ВСА уменьшена","Здесь показано уменьшение калибра дистальной ВСА. Обычная формула неприменима. Субокклюзия возможна и без полного коллапса."],
+ ["Окклюзия","Нет непрерывного просвета","Представлена подтверждённая окклюзия. При задержке контрастирования необходимо отличать её от субокклюзии."]],"mode");
+ function wave(i){
+   let s=path("M8 80 H232 M66 17 V91","#739396",1.3,"4 3")+label(34,22,"До",ink,11)+label(150,22,"Компрессия",ink,11);
+   const pulse=(x,h,c)=>group("translate("+x+" 80) scale(1 "+h+")",path("M0 0 C3 0 3 -45 6 -45 C9 -45 8 -19 12 -17 Q15 -24 17 -13 Q20 0 29 0",c,2.4));
+   s+=pulse(8,1,ink)+pulse(37,1,ink);
+   for(let j=0;j<6;j++){
+     let x=66+27*j;
+     s+=i===3||(i===2&&j<3)?path("M"+x+" 80 h28",teal,2.5):pulse(x,i===1?.36:i===2?.75:1,teal);
+   }
+   return svg(s+label(226,103,"2 мин",ink,12,"end"),112);
+ }
+ typeSet("barbeau","Barbeau · плетизмография","Вертикальный пунктир обозначает начало компрессии лучевой артерии. Время сжато, число пульсовых волн условно.",wave,[
+ ["A","Форма сохраняется","После компрессии существенных изменений формы и амплитуды пульсовой волны нет."],
+ ["B","Амплитуда снижается","Пульсовая волна сохраняется, но амплитуда становится меньше."],
+ ["C","Волна возвращается","После исчезновения пульсовой волны сигнал восстанавливается в пределах двух минут компрессии."],
+ ["D","Волна не возвращается","В течение двух минут компрессии пульсовая волна не восстанавливается."]]);
+ // Intravascular imaging. All angles are measured around the lumen centre.
+ const xy=(r,a)=>[120+r*Math.cos(a*Math.PI/180),77+r*Math.sin(a*Math.PI/180)].map(v=>+v.toFixed(3));
+ const arc=(r,a,b)=>"M"+xy(r,a)+" A"+r+" "+r+" 0 "+(b-a>180?1:0)+" 1 "+xy(r,b);
+ const sector=(r,R,a,b)=>"M"+xy(r,a)+" A"+r+" "+r+" 0 "+(b-a>180?1:0)+" 1 "+xy(r,b)+" L"+xy(R,b)+" A"+R+" "+R+" 0 "+(b-a>180?1:0)+" 0 "+xy(R,a)+" Z";
+ function calcium(mode){
+   const us=mode.startsWith("u"), full=mode==="u360",nodule=mode==="un",a=us?-60:-34,b=us?240:196;
+   let s=dot(120,77,68,ink)+dot(120,77,65,"#efaa9d")+dot(120,77,58,"#ffddbd")+dot(120,77,38,light);
+   if(full)s+=dot(120,77,67,"#405768")+dot(120,77,45,"white")+dot(120,77,40,light);
+   else if(nodule){
+     s+=shape("M77 26 Q56 50 54 88 L100 84 Q116 66 101 47Z","#405768")+path("M90 49 Q104 46 105 55 Q117 57 112 67 Q122 79 105 83 Q104 94 84 89","white",5);
+   }else{
+     s+=shape(sector(40,us?67:56,a,b),us?"#405768":"#4987b3")+path(arc(40,a,b),us?"white":ink,us?4:1.6);
+     if(mode==="thickness")s+=dim(160,77,176,77)+label(207,82,"T",rust,16);
+     else s+=path("M"+xy(41,a)+" L120 77 L"+xy(41,b),rust,1.8,"3 3")+path(arc(24,a,b),rust,2.4)+label(120,88,(b-a)+"°",ink,11);
+   }
+   return svg(s,154);
+ }
+ function longitudinal(){
+   return svg(shape("M12 36 H228 V121 H12Z","#f8cab7")+shape("M12 55 H228 V104 H12Z",light)+shape("M55 54 Q67 35 98 43 T149 43 Q173 40 186 54 L55 54Z","#4987b3")+path("M12 36 H228 M12 121 H228",ink,2)+dim(55,73,186,73)+label(120,94,"L",rust,14),154);
+ }
+ addSet("ivuscal","ВСУЗИ · поверхностный кальций","Голубым показан просвет, белым — яркая передняя граница кальция. Тёмная область за ней соответствует акустической тени.",[
+  plate("Дуга 300°","Пример дуги >270°",calcium("ua"),"Лучи проведены из центра просвета к краям дуги. Для первого критерия Zhang дуга >270° должна сохраняться на протяжении >5 мм. Один срез не показывает длину."),
+  plate("Кольцо 360°","Циркулярный кальций",calcium("u360"),"Передняя граница кальция прослеживается по всей окружности. По акустической тени нельзя надёжно оценить толщину кальция."),
+  plate("Узел","Выступает в просвет",calcium("un"),"Пример неровного выпуклого контура кальцинированного узла с акустической тенью. Оценивают серию соседних срезов.")]);
+ addSet("octcal","ОКТ · три измерения кальция","Синим показан один кальцинированный депозит. Дугу и толщину оценивают на поперечных срезах, длину — вдоль сосуда.",[
+   plate("Дуга","Пример 230°",calcium("arc"),"Максимальный угол между радиусами к краям кальция измеряют со стороны депозита. В данном примере это большая дуга."),
+   plate("Толщина T","Между границами кальция",calcium("thickness"),"Измеряют максимальную толщину между видимыми внутренней и наружной границами депозита."),
+   plate("Длина L","Вдоль оси сосуда",longitudinal(),"Протяжённость одного депозита между первым и последним срезами с кальцием по ходу протяжки.")]);
+ function refSection(r,stent){
+   let s=dot(120,75,66,ink)+dot(120,75,63,"#efaa9d")+dot(120,75,57,"#ffddbd")+dot(120,75,r+1.6,teal)+dot(120,75,r,light);
+   if(stent)for(let a=0;a<360;a+=20){const [x,y]=xy(r+4,a);s+=dot(x,y-2,3.8,ink)+dot(x,y-2,2.1,"white")}
+   return svg(s+label(120,80,stent?"MSA":"S",ink,15));
+ }
+ addSet("expansion","Экспансия · выбор площади","Ход сосуда от проксимального к дистальному отделу. Голубая заливка обозначает измеряемую площадь. Размеры условны.",[
+  plate("Проксимальный","Площадь просвета",refSection(48,false),"Проксимальнее стента выбирают референсное сечение и измеряют площадь просвета. Она используется при расчёте по среднему двух референсов."),
+  plate("Внутри стента","Минимальная площадь",refSection(32,true),"MSA — наименьшая площадь сечения стента по всей его длине. Точками показаны элементы каркаса."),
+  plate("Дистальный","Площадь просвета",refSection(40,false),"Дистальнее стента определяют площадь референсного просвета. В зависимости от выбранного способа её используют отдельно или вместе с проксимальной.")]);
+ function tree(lines,labels){
+   let s="";
+   for(const [d,w,color] of lines)s+=path(d,color||teal,w);
+   for(const [x,y,t] of labels)s+=label(x,y,t,ink,13);
+   return svg(s,189);
+ }
+ const lad=tree([["M28 17 Q59 16 73 42",12,ink],["M73 42 Q128 19 203 32",8,"#a4bdc6"],["M73 42 L71 79",10],["M71 79 Q69 108 88 127",8,blue],["M88 127 Q106 152 119 177",6],["M71 79 L40 99",4,"#9db3bd"],["M71 66 L147 77",5],["M73 98 L155 110",4,blue],["M88 127 L165 139",4],["M108 156 L178 166",3]],[[50,12,"5"],[51,58,"6"],[56,118,"7"],[91,166,"8"],[161,81,"9"],[175,115,"9a"],[181,142,"10"],[199,170,"10a"],[174,20,"ОА"]]);
+ const cx=tree([["M18 22 Q44 22 54 43",11,ink],["M54 43 Q48 87 28 148",7,"#a4bdc6"],["M54 43 Q102 30 134 50",10],["M134 50 Q188 77 192 137",8,blue],["M54 43 L68 123",5],["M134 50 L109 141",5],["M159 69 L147 146",4],["M190 117 L174 165",4],["M192 137 L206 168",4]],[[37,15,"5"],[108,31,"11"],[68,141,"12"],[107,159,"12a"],[141,163,"12b"],[202,89,"13"],[167,181,"14"],[212,182,"14a"],[27,167,"ПНА"]]);
+ const rca=tree([["M107 20 C66 15 36 32 35 70",10,ink],["M35 70 Q30 116 65 134",9],["M65 134 Q93 147 133 119",8,blue],["M133 119 L114 176",6],["M133 119 Q165 98 180 52",6],["M149 105 L195 120",4],["M165 85 L208 93",4],["M177 61 L211 61",4]],[[59,16,"1"],[16,96,"2"],[93,156,"3"],[133,172,"4"],[148,70,"16"],[211,136,"16a"],[216,110,"16b"],[211,51,"16c"]]);
+ const left=tree([["M18 22 Q44 22 54 43",11,ink],["M54 43 Q48 87 28 148",7,"#a4bdc6"],["M54 43 Q102 30 134 50",10],["M134 50 Q195 66 192 126",8,blue],["M134 50 L100 115",5],["M158 60 L130 131",4],["M181 81 L151 142",4],["M190 105 L172 154",4],["M192 126 L199 175",6]],[[37,15,"5"],[108,31,"11"],[95,134,"12a"],[208,89,"13"],[121,150,"14"],[145,161,"14a"],[168,175,"14b"],[217,169,"15"],[27,167,"ПНА"]]);
+ addSet("syntax","SYNTAX I · номера сегментов","Условная карта ветвления. Цифры обозначают сегменты, цвет разделяет соседние участки. Серым показаны ориентиры. Дополнительные ветви встречаются не у всех.",[
+   plate("Ствол и ПНА","5–10a",lad,"5 — ствол ЛКА. ПНА разделена на 6, 7 и 8. Первая крупная септальная ветвь указывает на границу 6 и 7. Диагональные ветви обозначены 9, 9a, 10 и 10a."),
+   plate("Огибающая артерия","11–14a и промежуточная ветвь",cx,"11 — проксимальная ОА до отхождения первой ветви тупого края включительно, 13 — дистальная ОА. 12 — промежуточная ветвь, 12a и 12b — ветви тупого края, 14 и 14a — заднебоковые."),
+   plate("Правый тип","ЗМЖВ из ПКА · 4",rca,"Сегменты ПКА от устья до ЗМЖВ обозначены 1, 2 и 3. При правом типе сегмент 4 — задняя межжелудочковая ветвь. 16 и 16a–c — заднебоковые ветви.","dom",0),
+   plate("Левый тип","ЗМЖВ из ОА · 15",left,"При левом типе задняя межжелудочковая ветвь (15) отходит от огибающей артерии. 14, 14a и 14b — варианты заднебоковых ветвей.","dom",1)]);
+ return entries;
+})();
+
+
+// ---------------- Интерфейс ----------------
+const main=document.getElementById("main"), storageKey="angio-tools-1/";
+function escapeHtml(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+const e=escapeHtml;
+function getSaved(name,fallback){try{return JSON.parse(localStorage.getItem(storageKey+name))??fallback}catch{return fallback}}
+function save(name,value){try{localStorage.setItem(storageKey+name,JSON.stringify(value));return true}catch{return false}}
+let fav=new Set(getSaved("favorites",[])), raw={}, current=null, lastRoute="", query="", group="", pathway="", protocol="", attempted=false, offlineStatus="";
+const toolById=new Map(catalog.map(t=>[t.id,t]));
+const pathways={"Со схемами":Object.keys(atlas),"Подозрение на ТЭЛА":["geneva","wellspe","years","agedimer"],"Подтверждённая ТЭЛА":["spesi","pesi","escpe","ahape","bova","hestia"],"Осложнение ЧКВ":["ellis","nhlbi","barc","arc2","mi4a"],"Каротидное стентирование":["nascet","nihss","mrs","barbeau"],"Кальцинированное поражение":["ivuscal","octcal","expansion","ellis"]};
+const svgIcon=(body,size=20)=>'<svg aria-hidden="true" focusable="false" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+body+'</svg>';
+const icons={
+  search:svgIcon('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/>'),
+  sun:svgIcon('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'),
+  moon:svgIcon('<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/>'),
+  auto:svgIcon('<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17A8.5 8.5 0 0 0 12 3.5Z" fill="currentColor"/>'),
+  back:svgIcon('<path d="M15 18 9 12l6-6"/>',18),
+  down:svgIcon('<path d="M12 5v14M6 13l6 6 6-6"/>',18)
+};
+function normalize(s){return s.toLowerCase().replace(/ё/g,"е").replace(/[^a-zа-я0-9]+/g," ").trim()}
+function star(t){return '<button type="button" class="star" data-fav="'+t.id+'" aria-label="Избранное: '+e(t.title)+'" aria-pressed="'+fav.has(t.id)+'">'+(fav.has(t.id)?"★":"☆")+'</button>'}
+function toast(text){const node=document.getElementById("toast");node.textContent=text;node.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>node.classList.remove("show"),2200)}
+function card(t){
+  const eyebrow=pathway?groups[t.group]:t.kind;
+  const badges=(atlas[t.id]?'<span class="badge">Схемы</span>':"")+(t.kind==="Онлайн"?'<span class="badge">Онлайн</span>':"");
+  return '<article class="card"><a href="#/tool/'+t.id+'"><span class="eyebrow">'+e(eyebrow)+'</span><strong>'+e(t.title)+'</strong><small>'+e(t.subtitle)+'</small>'+(badges?'<span class="badges">'+badges+'</span>':"")+'</a>'+star(t)+'</article>';
+}
+function groupOptions(){return [["","Все"],...Object.entries(groups)]}
+function groupCount(k,onlyFav){return catalog.filter(t=>(!k||t.group===k)&&(!onlyFav||fav.has(t.id))).length}
+function catalogPage(onlyFav){
+ current=null;
+ const hero=onlyFav
+  ?'<section class="hero"><p class="kicker">Избранное</p><h1>Мои шкалы</h1><p class="lead">Отмеченные звездой на этом устройстве.</p></section>'
+  :'<section class="hero"><p class="kicker">Эндоваскулярная хирургия</p><h1>Шкалы и классификации</h1><p class="lead">'+catalog.length+' инструментов: расчёты, классификации и учебные схемы. Работает без сети.</p></section>';
+ const side='<aside class="sidebox"><h2>Направления</h2>'+groupOptions().map(([k,n])=>'<button type="button" class="filter '+(group===k?"on":"")+'" data-group="'+k+'" aria-pressed="'+(group===k)+'">'+(k?e(n):"Все направления")+' <small>'+groupCount(k,onlyFav)+'</small></button>').join("")+'</aside>';
+ const row='<div class="grouprow scroller" role="group" aria-label="Направление">'+groupOptions().map(([k,n])=>'<button type="button" class="chip '+(group===k?"on":"")+'" data-group="'+k+'" aria-pressed="'+(group===k)+'">'+e(n)+'</button>').join("")+'</div>';
+ const routes='<div class="routes-wrap"><p class="kicker small">Клинические сценарии</p><div class="routes scroller">'+Object.keys(pathways).map((n,i)=>'<button type="button" data-path="'+i+'" aria-pressed="'+(pathway===n)+'" class="chip '+(pathway===n?"on":"")+'">'+e(n)+'</button>').join("")+'</div></div>';
+ main.innerHTML=hero+'<div class="searchbar"><label class="search-wrap">'+icons.search+'<input id="query" type="search" enterkeyhint="search" autocomplete="off" placeholder="Шкала или задача, например «Женева»" aria-label="Поиск по названию или клинической задаче" value="'+e(query)+'"></label></div><div class="layout">'+side+'<section class="listcol">'+row+routes+'<div id="list"></div></section></div>';
+ drawList(onlyFav);
+ document.getElementById("query").addEventListener("input",ev=>{
+   query=ev.target.value;
+   if(pathway){pathway="";main.querySelectorAll("[data-path]").forEach(chip=>{chip.classList.remove("on");chip.setAttribute("aria-pressed","false")})}
+   drawList(onlyFav);
+ });
+}
+function changeGroup(next){group=next;pathway="";catalogPage(location.hash==="#/fav")}
+function drawList(onlyFav){
+ let selected=catalog.filter(t=>(!onlyFav||fav.has(t.id))&&(!group||group===t.group)&&(!pathway||pathways[pathway].includes(t.id)));
+ const words=normalize(query).split(" ").filter(Boolean);
+ selected=selected.filter(t=>{const str=normalize([t.title,t.subtitle,groups[t.group],t.aliases,t.kind,atlas[t.id]?"схемы рисунки иллюстрации":""].join(" "));return words.every(w=>str.includes(w))});
+ const list=document.getElementById("list");
+ if(!selected.length){list.innerHTML='<p class="empty">'+(onlyFav&&!fav.size?"Пока нет избранных шкал. Нажмите ☆ на карточке в каталоге.":"Ничего не найдено. Измените запрос или направление.")+'</p>';return}
+ const section=(title,arr)=>'<section class="collection"><h2>'+e(title)+' <span class="count">'+arr.length+'</span></h2><div class="cards">'+arr.map(card).join("")+'</div></section>';
+ if(pathway){list.innerHTML=section(pathway,selected.sort((a,b)=>pathways[pathway].indexOf(a.id)-pathways[pathway].indexOf(b.id)));return}
+ list.innerHTML=Object.entries(groups).map(([k,n])=>{const a=selected.filter(t=>t.group===k);return a.length?section(n,a):""}).join("");
+}
+function fieldHtml(f){
+ let control;const id="f-"+f.key;
+ if(f.type==="segments"){control='<label for="'+id+'">'+e(f.label)+'</label><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" id="'+id+'" data-key="'+f.key+'" placeholder="'+(f.allowNone?"0 или номера, например 7 9a":"Например, 5 6 11")+'">'}
+ else if(f.type==="number"){control='<label for="'+id+'">'+e(f.label)+'</label><div class="entry"><input type="text" inputmode="'+(f.integer?"numeric":"decimal")+'" enterkeyhint="next" autocomplete="off" id="'+id+'" data-key="'+f.key+'" aria-describedby="unit-'+f.key+'"><span id="unit-'+f.key+'">'+e(f.unit)+'</span></div>'}
+ else if(f.options.some(label=>label.length>36)||current.id==="nihss"&&f.key!=="phase"){
+   const choices=f.options.map((label,i)=>{
+     const prefix=current.id==="nihss"&&f.key!=="phase"&&!label.startsWith("UN")?i+" · ":"";
+     return '<label><input type="radio" name="'+id+'" data-key="'+f.key+'" value="'+i+'"><span>'+e(prefix+label)+'</span></label>';
+   });
+   control='<fieldset><legend>'+e(f.label)+'</legend><div class="answers">'+choices.join("")+'</div></fieldset>';
+ }
+ else if(f.options.length<=4&&f.options.every(s=>s.length<20)){control='<fieldset><legend>'+e(f.label)+'</legend><div class="picks'+(f.options.length>2?" many":"")+'">'+f.options.map((s,i)=>'<label><input type="radio" name="'+id+'" data-key="'+f.key+'" value="'+i+'"><span>'+e(s)+'</span></label>').join("")+'</div></fieldset>'}
+ else {control='<label for="'+id+'">'+e(f.label)+'</label><select data-key="'+f.key+'" id="'+id+'"><option value="">Выберите вариант</option>'+f.options.map((s,i)=>'<option value="'+i+'">'+e(s)+'</option>').join("")+'</select><div id="selected-'+f.key+'" class="hint"></div>'}
+ return '<div class="row" data-row="'+f.key+'">'+control+'<div class="error" hidden></div></div>';
+}
+function sourceLink(t){const [label,url]=references[t.source];return '<a target="_blank" rel="noopener noreferrer" href="'+e(url)+'">'+e(label)+' ↗</a>'}
+let outObserver=null;
+function toolPage(t){
+ current=t;raw={};attempted=false;protocol="";
+ const head='<a class="back" href="'+(lastRoute==="#/fav"?"#/fav":"#/")+'">'+icons.back+(lastRoute==="#/fav"?"Избранное":"Каталог")+'</a><p class="kicker">'+e(groups[t.group])+' · '+e(t.kind)+'</p><div class="titleline"><h1>'+e(t.title)+'</h1>'+star(t)+'</div><p class="lead">'+e(t.subtitle)+'</p>';
+ if(!t.calc){main.innerHTML=head+'<div class="about-card wide"><h2>Официальная версия</h2><p>'+e(t.note)+'</p><a class="primary" target="_blank" rel="noopener noreferrer" href="'+e(references[t.source][1])+'">Открыть '+e(t.title)+' ↗</a></div>';return}
+ const guide=t.id==="syntax"?'<details class="info"><summary>Сегменты и правила заполнения</summary><p>Вес сегментов зависит от доминирования. При раздельных устьях ЛКА аортоустьевой признак возможен в сегментах 6 или 11. Выраженная извитость — не менее одного изгиба ≥90° или трёх изгибов 45–90° проксимальнее поражения.</p><p>Бифуркации учитываются в узлах 5/6/11, 6/7/9, 7/8/10, 11/13/12a, 13/14/14a, 3/4/16 и 13/14/15. Для трифуркаций используются узлы 3/4/16/16a, 5/6/11/12, 11/12a/12b/13, 6/7/9/9a и 7/8/10/10a.</p><p>При полной окклюзии введите один номер. У бифуркации или трифуркации укажите все непосредственно поражённые сегменты. При ветвлении учитываются только ветви ≥1,5 мм и узлы с номерами SYNTAX. При пересмотре исходной анатомии проверьте все ответы.</p><p>'+Object.entries(segmentData).sort((a,b)=>a[0].localeCompare(b[0],"en",{numeric:true})).map(([id,row])=>e(id+" — "+row[2])).join("<br>")+'</p><p><a target="_blank" rel="noopener noreferrer" href="https://officialsyntaxscore.com/">Официальный калькулятор ↗</a></p></details>':"";
+ main.innerHTML=head+atlasPanel(t.id)+guide+'<div class="detail"><section class="sheet"><h2>Исходные данные</h2><div id="fields">'+t.fields.map(fieldHtml).join("")+'</div><div class="act"><button type="button" id="showResult" class="primary">Показать результат</button><button type="button" class="subtle" id="reset">Новый расчёт</button></div></section><aside class="resultcol"><section class="outbox" id="out" aria-live="polite"></section><section class="info"><h2>Методика</h2><p>'+e(t.note||t.subtitle)+'</p>'+sourceLink(t)+'</section></aside></div>'
+  +'<div class="dock" id="dock"><div class="dock-info" aria-hidden="true"><span class="dock-label" id="dockLabel"></span><strong id="dockValue"></strong><span class="dock-bar"><i id="dockBar"></i></span></div><button type="button" class="primary" id="dockBtn"></button></div>';
+ document.getElementById("fields").addEventListener("input",evt=>{const k=evt.target.dataset.key;if(!k)return;raw[k]=evt.target.value;updateForm()});
+ document.getElementById("fields").addEventListener("keydown",evt=>{
+   if(evt.key!=="Enter"||evt.target.tagName!=="INPUT"||evt.target.type!=="text")return;
+   evt.preventDefault();const inputs=[...main.querySelectorAll('#fields .row:not([hidden]) input[type=text], #fields .row:not([hidden]) select')];const next=inputs[inputs.indexOf(evt.target)+1];if(next)next.focus();else evt.target.blur();
+ });
+ document.getElementById("reset").onclick=()=>{toolPage(t);window.scrollTo(0,0)};
+ document.getElementById("showResult").onclick=goToResult;
+ document.getElementById("dockBtn").onclick=goToResult;
+ if(outObserver)outObserver.disconnect();
+ if("IntersectionObserver" in window){outObserver=new IntersectionObserver(items=>{document.getElementById("dock")?.classList.toggle("away",items[0].isIntersecting)},{threshold:.35});outObserver.observe(document.getElementById("out"))}
+ updateForm();
+}
+function goToResult(){
+ attempted=true;const t=current,res=updateForm();
+ const first=t.fields.find(f=>res.invalid.includes(f.key)||res.missing.includes(f.key));
+ if(first){const el=main.querySelector('[data-row="'+first.key+'"] input,[data-row="'+first.key+'"] select');el?.scrollIntoView({block:"center",behavior:"smooth"});el?.focus({preventScroll:true});return}
+ document.getElementById("out").scrollIntoView({block:"start",behavior:"smooth"});
+}
+function setDock(label,value,share,button){
+ const lab=document.getElementById("dockLabel");if(!lab)return;
+ lab.textContent=label;document.getElementById("dockValue").textContent=value;
+ const bar=document.getElementById("dockBar");bar.parentElement.hidden=share==null;if(share!=null)bar.style.width=Math.round(share*100)+"%";
+ document.getElementById("dockBtn").innerHTML=button;
+}
+function updateForm(){
+ const t=current,res=evaluate(t,raw);markAtlas(t.id,res.values);let total=0;
+ for(const f of t.fields){const row=main.querySelector('[data-row="'+f.key+'"]');const visible=active(f,res.values);row.hidden=!visible;
+ if(!visible){delete raw[f.key];row.querySelectorAll("input,select").forEach(el=>{if(el.type==="radio")el.checked=false;else el.value=""});continue}
+ total++;const bad=res.invalid.includes(f.key),missing=attempted&&res.missing.includes(f.key);row.classList.toggle("bad",bad||missing);
+ const err=row.querySelector(".error");err.hidden=!bad&&!missing;err.textContent=bad&&f.type==="segments"?"Укажите допустимые номера через пробел без повторов.":bad?"Введите "+(f.integer?"целое число":"число")+" от "+fmt(f.min,3)+" до "+fmt(f.max,3)+".":missing?"Укажите значение.":"";
+ const hint=row.querySelector(".hint");if(hint){const label=f.options[res.values[f.key]]||"";hint.textContent=label.length>65?label:""}
+ }
+ const out=document.getElementById("out");protocol="";
+ const filled=Object.keys(res.values).length;
+ if(!res.out){out.innerHTML='<h2>Результат</h2><p>Заполнено '+filled+' из '+total+'.</p><progress value="'+filled+'" max="'+total+'"></progress>';setDock("Заполнено "+filled+" из "+total,"Осталось полей: "+(total-filled),total?filled/total:0,"Далее "+icons.down);return res}
+ if(res.out.blocked){out.innerHTML='<h2>Проверьте применимость</h2><p>'+e(res.out.detail)+'</p>';setDock("Проверьте применимость",res.out.detail,null,"Подробнее "+icons.down);return res}
+ const o=res.out, lines=t.fields.filter(f=>active(f,res.values)).map(f=>f.label+" — "+(f.type==="segments"?res.values[f.key]:f.type==="choice"?f.options[res.values[f.key]]:fmt(res.values[f.key],4)+" "+f.unit));
+ const heading=t.title+" — "+o.value+(o.value.endsWith(".")?"":".");
+ const shortText=[heading,o.detail].join(" ");
+ const detailsTitle = t.id==="syntax"?"Включить данные по поражениям":"Включить исходные данные и расчёт";
+ const fullText=[shortText,...(o.steps||[]),"Исходные данные: "+lines.join("; "),"Методика: "+references[t.source][0]+"."].join("\n");
+ protocol=shortText;
+ out.innerHTML='<h2>Результат</h2><strong class="big">'+e(o.value)+'</strong><p>'+e(o.detail)+'</p>'+(o.steps?.length?'<ul>'+o.steps.map(s=>'<li>'+e(s)+'</li>').join("")+'</ul>':'')+'<div class="act"><button type="button" id="copy" class="primary">Скопировать</button><button type="button" id="textview" class="subtle">Текст</button></div><label class="verbose"><input type="checkbox" id="verbose"> '+e(detailsTitle)+'</label><textarea hidden readonly aria-label="Текст для протокола" id="protocol"></textarea>';
+ setDock(t.title,o.value,null,"Итог "+icons.down);
+ const box=document.getElementById("protocol");box.value=protocol;
+ document.getElementById("verbose").onchange=event=>{box.value=event.target.checked?fullText:shortText};
+ document.getElementById("textview").onclick=()=>{box.hidden=!box.hidden;if(!box.hidden){box.focus();box.select()}};
+ document.getElementById("copy").onclick=async()=>{if(globalThis.AngioAndroid?.copy){try{AngioAndroid.copy(box.value);toast("Результат скопирован");return}catch{}}try{if(!navigator.clipboard)throw Error();await navigator.clipboard.writeText(box.value);toast("Результат скопирован")}catch{box.hidden=false;box.select();try{if(document.execCommand("copy"))toast("Результат скопирован");else toast("Выделенный текст можно скопировать вручную")}catch{toast("Скопируйте выделенный текст")}}};return res;
+}
+// ---------------- Тема ----------------
+const themeNames={auto:"как в системе",light:"светлая",dark:"тёмная"}, themeOrder=["auto","light","dark"];
+const darkQuery=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
+function currentTheme(){const t=getSaved("theme","auto");return themeOrder.includes(t)?t:"auto"}
+function systemDark(){const a=globalThis.AngioAndroid;try{if(a&&a.isNight)return !!a.isNight()}catch{}return !!darkQuery?.matches}
+function applyTheme(){
+ const t=currentTheme(),root=document.documentElement,sysDark=systemDark();
+ if(t!=="auto")root.setAttribute("data-theme",t);
+ else if(globalThis.AngioAndroid)root.setAttribute("data-theme",sysDark?"dark":"light");
+ else root.removeAttribute("data-theme");
+ const dark=t==="dark"||(t==="auto"&&sysDark);
+ document.querySelector('meta[name="theme-color"]')?.setAttribute("content",dark?"#050b1c":"#0b1f4f");
+ const btn=document.getElementById("themeBtn");btn.innerHTML=icons[t];btn.setAttribute("aria-label","Тема: "+themeNames[t]+". Нажмите, чтобы переключить");btn.title="Тема: "+themeNames[t];
+ document.querySelectorAll("[data-theme-set]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.themeSet===t)));
+}
+function setTheme(t){save("theme",t);applyTheme()}
+document.getElementById("themeBtn").onclick=()=>{const t=themeOrder[(themeOrder.indexOf(currentTheme())+1)%3];setTheme(t);toast("Тема: "+themeNames[t])};
+darkQuery?.addEventListener?.("change",applyTheme);
+// ---------------- О приложении ----------------
+function aboutPage(){
+ main.innerHTML='<section class="hero"><p class="kicker">АнгиоШкалы</p><h1>О приложении</h1><p class="lead">Версия '+VERSION+' от '+BUILD_DATE+'. '+catalog.length+' шкал и классификаций для эндоваскулярной хирургии.</p></section>'
+ +'<div class="about-grid">'
+ +'<section class="about-card"><h2>Оформление</h2><p>Тёмная тема удобна в рентгеноперационной и ночью.</p><div class="segmented" role="group" aria-label="Тема">'+themeOrder.map(t=>'<button type="button" data-theme-set="'+t+'" aria-pressed="'+(currentTheme()===t)+'">'+(t==="auto"?"Авто":t==="light"?"Светлая":"Тёмная")+'</button>').join("")+'</div></section>'
+ +'<section class="about-card"><h2>Работа без сети</h2><p id="aboutOffline">'+e(offlineStatus)+'</p><p>Сеть нужна только для ссылок на первоисточники и онлайн-модели STS-PROM.</p></section>'
+ +'<section class="about-card"><h2>Данные</h2><p>Введённые значения существуют только в открытой форме и никуда не передаются. Избранное и выбранная тема хранятся на этом устройстве.</p></section>'
+ +'<section class="about-card"><h2>Источники</h2><p>У каждой шкалы в разделе «Методика» указан первоисточник. Схемы — учебные ориентиры по определению источника, а не оригинальные иллюстрации.</p></section>'
+ +'<section class="about-card"><h2>Что нового в 1.3</h2><ul class="changes"><li>Новое оформление и тёмная тема.</li><li>На телефоне: нижняя навигация, панель с результатом во время заполнения, крупные поля и кнопки, прокручиваемые фильтры.</li><li>Переход к следующему полю клавишей ввода на клавиатуре телефона.</li><li>Версия для Android (APK) с теми же расчётами.</li></ul></section>'
+ +'<section class="about-card"><h2>Изменения в 1.2</h2><ul class="changes"><li>ЛПИ и ППИ: категория по значению, округлённому до 0,01; для ППИ — порог ≤0,70.</li><li>Child–Pugh: билирубин в мкмоль/л или мг/дл.</li><li>NIHSS: пункты UN не блокируют итог.</li><li>NHLBI тип F: включает нарушение кровотока.</li><li>ARC-2: 48-часовое окно клинических признаков.</li><li>Интерпретации TIMI risk score, V/CrCl и кальция по ВСУЗИ.</li><li>Ссылки на первоисточники с DOI, расчётный модуль с автотестами, офлайн-режим.</li></ul></section>'
+ +'</div>';
+ applyTheme();
+}
+// ---------------- Маршруты ----------------
+function route(){
+ let hash=location.hash||"#/";if(hash==="#/pilot")hash="#/about";
+ const id=hash.split("/")[2];let tab="home";current=null;protocol="";raw={};
+ if(outObserver){outObserver.disconnect();outObserver=null}
+ if(hash.startsWith("#/tool/")&&toolById.has(id)){tab="";toolPage(toolById.get(id))}
+ else if(hash==="#/about"){tab="about";aboutPage()}
+ else{const only=hash==="#/fav";if(only)tab="fav";if((hash==="#/"||only)&&lastRoute!==hash&&!lastRoute.startsWith("#/tool/")){query="";group="";pathway=""}catalogPage(only)}
+ document.body.dataset.page=current?"tool":tab||"home";
+ document.querySelectorAll("[data-tab]").forEach(a=>{if(a.dataset.tab===tab)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+ lastRoute=hash;document.title=(current?current.title+" · ":"")+"АнгиоШкалы";window.scrollTo(0,0);
+}
+main.addEventListener("click",evt=>{const b=evt.target.closest("button");if(!b)return;
+ if(b.dataset.plate!==undefined||b.dataset.view){changePlate(b.dataset.plate??b.dataset.view);return}
+ if(b.dataset.themeSet){setTheme(b.dataset.themeSet);return}
+ if(b.dataset.fav){const id=b.dataset.fav;if(fav.has(id))fav.delete(id);else fav.add(id);const stored=save("favorites",[...fav]);b.setAttribute("aria-pressed",String(fav.has(id)));b.textContent=fav.has(id)?"★":"☆";if(location.hash==="#/fav")drawList(true);if(!stored)toast("Избранное доступно только в текущем сеансе")}
+ else if(b.hasAttribute("data-group"))changeGroup(b.dataset.group);
+ else if(b.hasAttribute("data-path")){const n=Object.keys(pathways)[Number(b.dataset.path)];pathway=n===pathway?"":n;group="";query="";catalogPage(location.hash==="#/fav")}
+});
+function setOffline(text){offlineStatus=text;const f=document.getElementById("offline");if(f)f.textContent=text;const a=document.getElementById("aboutOffline");if(a)a.textContent=text}
+applyTheme();
+const footerVersion=document.querySelector("footer span");if(footerVersion)footerVersion.textContent="АнгиоШкалы · версия "+VERSION+" · "+BUILD_DATE;
+window.addEventListener("hashchange",route);route();
+if(globalThis.AngioAndroid)setOffline("Приложение для Android: всё работает без сети.");
+else if(location.protocol==="file:"||globalThis.ANGIO_STANDALONE)setOffline("Открыт автономный файл: всё работает без сети, установка как приложения недоступна.");
+else if("serviceWorker" in navigator){setOffline("Подготовка офлайн-режима…");navigator.serviceWorker.register("sw.js").then(()=>navigator.serviceWorker.ready).then(()=>setOffline("Офлайн-режим включён: приложение запускается без сети.")).catch(()=>setOffline("Офлайн-режим недоступен в этом браузере."))}
+else setOffline("Офлайн-режим недоступен в этом браузере.");
+
+// The viewer lives outside the form. Navigating plates never selects a clinical answer.
+function atlasPanel(id){
+ const set=atlas[id];
+ if(!set)return "";
+ const tiles=set.plates.map((p,i)=>'<button type="button" class="plate" data-plate="'+i+'" aria-haspopup="dialog" aria-label="Увеличить. '+e(p.title)+' · '+e(p.tag)+'"><span class="plate-pic">'+p.pic+'</span><b>'+e(p.title)+'</b><span>'+e(p.tag)+'</span></button>').join("");
+ return '<details open class="atlas"><summary>Схемы · '+e(set.title)+' <span>'+set.plates.length+'</span></summary><p>'+e(set.legend)+'</p><div class="plate-grid" style="--qty:'+set.plates.length+'">'+tiles+'</div><div class="plate-hint">Нажмите для увеличения и пояснения. Схемы можно листать по горизонтали. Это учебные ориентиры, построенные по определению из раздела «Методика»; они не заменяют оригинальные иллюстрации источника.</div></details>'+
+ '<dialog id="viewer" aria-labelledby="plate-name" aria-describedby="plate-body"><div class="viewer-head"><strong>'+e(set.title)+'</strong><button type="button" data-view="close" aria-label="Закрыть" autofocus>×</button></div><div id="plate-stage"></div><div class="viewer-nav"><button type="button" data-view="prev" aria-label="Предыдущая схема">← Назад</button><span id="plate-pos" aria-live="polite"></span><button type="button" data-view="next" aria-label="Следующая схема">Далее →</button></div></dialog>';
+}
+function matchedPlate(id,v){
+ const med=v.p*100+v.d*10+v.s;
+ return atlas[id]?.plates.findIndex(p=>p.key&&(p.key==="med"?med:v[p.key])===p.value)??-1;
+}
+function markAtlas(id,v){
+ if(!atlas[id])return;
+ const match=matchedPlate(id,v);
+ main.querySelectorAll(".plate").forEach((el,i)=>{
+  if(i===match){
+   if(el.getAttribute("aria-current")==="true")return;
+   el.setAttribute("aria-current","true");
+   const row=el.parentElement;
+   if(row.scrollWidth>row.clientWidth)row.scrollLeft=el.offsetLeft-(row.clientWidth-el.offsetWidth)/2;
+  }else el.removeAttribute("aria-current");
+ });
+}
+function changePlate(action){
+ const dlg=document.getElementById("viewer"),set=atlas[current?.id];
+ if(!dlg||!set)return;
+ const native=typeof dlg.showModal==="function";
+ if(action==="close"){
+   if(native)dlg.close();else dlg.removeAttribute("open");
+   return;
+ }
+ const n=set.plates.length,old=Number(dlg.dataset.index||0);
+ const index=action==="prev"?(old+n-1)%n:action==="next"?(old+1)%n:Number(action);
+ const p=set.plates[index];if(!p)return;
+ dlg.dataset.index=String(index);
+ document.getElementById("plate-stage").innerHTML=p.pic+'<h2 id="plate-name">'+e(p.title)+' · '+e(p.tag)+'</h2><p id="plate-body">'+e(p.body)+'</p><p class="plate-key">'+e(set.legend)+'</p>';
+ document.getElementById("plate-pos").textContent=(index+1)+" / "+n;
+ if(!dlg.open){
+   if(native)dlg.showModal();else dlg.setAttribute("open","");
+   dlg.onkeydown=ev=>{
+    if(["ArrowLeft","ArrowRight","Escape"].includes(ev.key)){
+     ev.preventDefault();changePlate(ev.key==="Escape"?"close":ev.key==="ArrowLeft"?"prev":"next");
+    }
+   };
+   dlg.onclick=ev=>{if(ev.target===dlg){
+    const r=dlg.getBoundingClientRect();
+    if(ev.clientX<r.left||ev.clientX>r.right||ev.clientY<r.top||ev.clientY>r.bottom)changePlate("close");
+   }};
+ }
+ dlg.scrollTop=0;
+}
+</script></body></html>
